@@ -1,0 +1,10 @@
+package test;
+
+public class 임종찬 {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+
+}
