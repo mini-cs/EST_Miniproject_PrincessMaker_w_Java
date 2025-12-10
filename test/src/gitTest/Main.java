@@ -1,4 +1,4 @@
-package test;
+package gitTest;
 
 public class Main {
 
