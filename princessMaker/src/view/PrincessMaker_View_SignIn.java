@@ -9,6 +9,7 @@ import model.PrincessMaker_VO_Users;
 public class PrincessMaker_View_SignIn extends PrincessMaker_View{
 	// 로그인 메뉴 보여주기
 	public void showSignIn() {
+		super.clearScreen();
 		System.out.println("=================");
 		System.out.println("1. 로그인 / 2. 종료");
 		System.out.println("=================");

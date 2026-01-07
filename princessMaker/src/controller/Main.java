@@ -22,6 +22,7 @@ public class Main {
 			case 1:
 				// 회원가입
 				view.showSignUp();
+				
 				break;
 			case 2:
 				// 로그인

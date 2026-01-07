@@ -7,6 +7,7 @@ import model.PrincessMaker_VO_Users;
 public class PrincessMaker_View_SignUp extends PrincessMaker_View {
 	// 회원가입 메뉴 보여주기
 	public void showSignUp() {
+		super.clearScreen();
 		System.out.println("==================");
 		System.out.println("1. 회원가입 / 2. 종료");
 		System.out.println("==================");
