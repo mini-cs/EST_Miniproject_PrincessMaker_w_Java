@@ -30,7 +30,7 @@ public class PrincessMaker_VO_Users {
 	// toString
 	@Override
 	public String toString() {
-		return "PrincessMaker_VO [userId=" + userId + ", userPw=" + userPw + ", userName=" + userName + "]";
+		return "PrincessMaker_VO [userName=" + userName + "님 환영합니다]";
 	}
 	
 	

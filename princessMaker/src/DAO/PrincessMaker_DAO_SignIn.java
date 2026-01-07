@@ -32,7 +32,7 @@ public class PrincessMaker_DAO_SignIn extends PrincessMaker_DAO{
 				result = new PrincessMaker_VO_Users(userId, userPw, userName);
 			}
 		}catch(SQLException e) {
-			e.printStackTrace();
+			result = null;
 		}
 		
 		// 5. 해제
