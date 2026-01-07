@@ -3,7 +3,8 @@ package model;
 public class PrincessMaker_VO_Ending {
 	private String user_ID;
 	private int ending_ID;
-	private int end_No;
+	private int end_NO;
+	
 	
 	public String getUser_ID() {
 		return user_ID;
@@ -18,16 +19,23 @@ public class PrincessMaker_VO_Ending {
 		this.ending_ID = ending_ID;
 	}
 	public int getEnd_No() {
-		return end_No;
+		return end_NO;
 	}
 	public void setEnd_No(int end_No) {
-		this.end_No = end_No;
+		this.end_NO = end_No;
 	}
 	@Override
 	public String toString() {
 		return "PrincessMaker_VO_Ending [user_ID=" + user_ID + ", ending_ID=" + ending_ID + ", end_No=" + end_No + "]";
 	}
 	
+
+	public PrincessMaker_VO_Ending(String user_ID, int ending_ID, int end_NO) {
+		super();
+		this.user_ID = user_ID;
+		this.ending_ID = ending_ID;
+		this.end_NO = end_NO;
+	}
 	
 	}
 	
