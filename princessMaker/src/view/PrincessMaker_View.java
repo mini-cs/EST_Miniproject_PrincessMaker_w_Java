@@ -20,6 +20,7 @@ public class PrincessMaker_View {
 	public void showSignUp() {
 		PrincessMaker_View_SignUp pmsu = new PrincessMaker_View_SignUp();
 		pmsu.showSignUp();
+		clearScreen();
 	}
 	
 	
@@ -34,4 +35,12 @@ public class PrincessMaker_View {
 	public void showExit() {
 		System.out.println("종료합니다.");
 	}
+	
+	
+	// 출력 클리어하기
+	public void clearScreen() {
+		System.out.print("\033[H\033[2J");
+		System.out.flush();
+	}
+	
 }
