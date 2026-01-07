@@ -28,7 +28,7 @@ public class PrincessMaker_DAO_SignIn extends PrincessMaker_DAO{
 			while(rs.next()) {
 				String userId = rs.getString(1);
 				String userPw = rs.getString(2);
-				String userName = rs.getString(3);
+				String userName = rs.getString("USER_NAME");
 				result = new PrincessMaker_VO_Users(userId, userPw, userName);
 			}
 		}catch(SQLException e) {

@@ -28,8 +28,8 @@ public class PrincessMaker_View_SignIn extends PrincessMaker_View{
 			String userPw = sc.next();
 			
 			PrincessMaker_VO_Users vo = dao.logIn(userId, userPw);
-
-			 System.out.println(vo != null ? vo.toString() : "로그인 실패");
+			
+			System.out.println(vo != null ? vo.toString() : "로그인 실패");
 		}
 		else super.showExit();
 	}
