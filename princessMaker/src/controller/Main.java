@@ -22,16 +22,13 @@ public class Main {
 			case 1:
 				// 회원가입
 				view.showSignUp();
-				
 				break;
 			case 2:
-				
 				break;
 			default:
 				view.showExit();
 				System.exit(0);
 				break;
-				
 			}
 
 		}
