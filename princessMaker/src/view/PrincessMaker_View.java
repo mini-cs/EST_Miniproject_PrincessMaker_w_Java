@@ -1,7 +1,5 @@
 package view;
 
-import java.awt.Robot;
-import java.awt.event.KeyEvent;
 import java.util.Scanner;
 
 public class PrincessMaker_View {
@@ -9,7 +7,6 @@ public class PrincessMaker_View {
 	
 	// 시작 메뉴 보여주기
 	public int showStartMenu() {
-		clearScreen();
 		System.out.println("============================");
 		System.out.println("1. 회원가입 / 2. 로그인 / 3. 종료");
 		System.out.println("============================");
@@ -41,15 +38,9 @@ public class PrincessMaker_View {
 	
 	// 출력 클리어하기
 	public void clearScreen() {
-		try {
-            Robot robot = new Robot();
-            robot.keyPress(KeyEvent.VK_CONTROL); // macOS는 VK_META
-            robot.keyPress(KeyEvent.VK_L);      // 이클립스 설정에 따라 다름
-            robot.keyRelease(KeyEvent.VK_L);
-            robot.keyRelease(KeyEvent.VK_CONTROL);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        for (int i = 0; i < 50; i++) { 
+            System.out.println(); 
+        } 
 	}
 	
 }

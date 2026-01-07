@@ -33,7 +33,6 @@ public class PrincessMaker_VO_EndingList {
 	
 	// 생성자
 	public PrincessMaker_VO_EndingList() {
-		
 	}
 	
 	
