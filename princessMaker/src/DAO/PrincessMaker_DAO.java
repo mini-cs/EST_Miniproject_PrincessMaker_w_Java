@@ -5,7 +5,7 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 
-import model.PrincessMaker_VO;
+import model.PrincessMaker_VO_Users;
 
 public class PrincessMaker_DAO {
 	// JDBC

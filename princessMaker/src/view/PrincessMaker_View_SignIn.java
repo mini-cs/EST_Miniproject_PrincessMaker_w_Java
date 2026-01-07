@@ -3,7 +3,7 @@ package view;
 import java.util.ArrayList;
 
 import DAO.PrincessMaker_DAO_SignIn;
-import model.PrincessMaker_VO;
+import model.PrincessMaker_VO_Users;
 
 // 로그인 View
 public class PrincessMaker_View_SignIn extends PrincessMaker_View{
@@ -29,7 +29,7 @@ public class PrincessMaker_View_SignIn extends PrincessMaker_View{
 			System.out.print("이름 : ");
 			String userName = sc.next();
 			
-			PrincessMaker_VO vo = dao.logIn(userId, userPw);
+			PrincessMaker_VO_Users vo = dao.logIn(userId, userPw);
 			
 		}
 		else super.showExit();

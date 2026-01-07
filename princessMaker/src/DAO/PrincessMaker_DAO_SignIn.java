@@ -2,13 +2,13 @@ package DAO;
 
 import java.sql.SQLException;
 
-import model.PrincessMaker_VO;
+import model.PrincessMaker_VO_Users;
 
 // DAO - 로그인
 public class PrincessMaker_DAO_SignIn extends PrincessMaker_DAO{
 	// SELECT 회원조회
-	public PrincessMaker_VO logIn(String id, String pw) {
-		PrincessMaker_VO result = null;
+	public PrincessMaker_VO_Users logIn(String id, String pw) {
+		PrincessMaker_VO_Users result = null;
 		// 1. 드라이버 로드 -> 생성자에서 실행
 		// 2. 연결
 		setConnection();
@@ -29,7 +29,7 @@ public class PrincessMaker_DAO_SignIn extends PrincessMaker_DAO{
 				String userId = rs.getString(1);
 				String userPw = rs.getString(2);
 				String userName = rs.getString(3);
-				result = new PrincessMaker_VO(userId, userPw, userName);
+				result = new PrincessMaker_VO_Users(userId, userPw, userName);
 			}
 		}catch(SQLException e) {
 			e.printStackTrace();

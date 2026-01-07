@@ -3,12 +3,12 @@ package DAO;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
-import model.PrincessMaker_VO;
+import model.PrincessMaker_VO_Users;
 
 // DAO - 회원가입
 public class PrincessMaker_DAO_SignUp extends PrincessMaker_DAO{
 	// INSERT 회원가입
-	public boolean insert_signUp(PrincessMaker_VO vo) {
+	public boolean insert_signUp(PrincessMaker_VO_Users vo) {
 		boolean result = false;
 		
 		// 1. 드라이버 로드 -> 생성자에서 실행
