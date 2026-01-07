@@ -1,12 +1,12 @@
 package view;
 
-import java.util.ArrayList;
-
 import DAO.PrincessMaker_DAO_SignIn;
 import model.PrincessMaker_VO_Users;
 
 // 로그인 View
 public class PrincessMaker_View_SignIn extends PrincessMaker_View{
+	
+	
 	// 로그인 메뉴 보여주기
 	public void showSignIn() {
 		super.clearScreen();
@@ -35,7 +35,13 @@ public class PrincessMaker_View_SignIn extends PrincessMaker_View{
 			
 			super.clearScreen();
 			
-			System.out.println(vo != null ? vo.toString() : "로그인 실패");
+			if(vo != null) {
+				System.out.println(vo.toString());
+				super.loginFlag = true;
+			}else { 
+				System.out.println("로그인실패");
+				super.loginFlag = false;
+			}
 			
 			super.delay_2();
 		}
