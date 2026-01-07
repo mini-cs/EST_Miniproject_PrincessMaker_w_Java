@@ -7,6 +7,7 @@ public class PrincessMaker_View {
 	
 	// 시작 메뉴 보여주기
 	public int showStartMenu() {
+		clearScreen();
 		System.out.println("============================");
 		System.out.println("1. 회원가입 / 2. 로그인 / 3. 종료");
 		System.out.println("============================");
@@ -18,6 +19,7 @@ public class PrincessMaker_View {
 	
 	// 회원가입 
 	public void showSignUp() {
+		clearScreen();
 		PrincessMaker_View_SignUp pmsu = new PrincessMaker_View_SignUp();
 		pmsu.showSignUp();
 	}
@@ -25,6 +27,7 @@ public class PrincessMaker_View {
 	
 	// 로그인
 	public void showSignIn() {
+		clearScreen();
 		PrincessMaker_View_SignIn pmsi = new PrincessMaker_View_SignIn();
 		pmsi.showSignIn();
 	}
@@ -32,6 +35,7 @@ public class PrincessMaker_View {
 	
 	// 종료하기
 	public void showExit() {
+		clearScreen();
 		System.out.println("종료합니다.");
 	}
 	

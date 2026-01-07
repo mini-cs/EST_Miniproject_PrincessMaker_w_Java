@@ -19,10 +19,13 @@ public class PrincessMaker_View_SignIn extends PrincessMaker_View{
 	}
 	
 	public void signIn(int select) {
+		super.clearScreen();
 		if (select == 1) {
 			PrincessMaker_DAO_SignIn dao = new PrincessMaker_DAO_SignIn();
 			
+			System.out.println("====");
 			System.out.println("로그인");
+			System.out.println("====");
 			System.out.print("ID : ");
 			String userId = sc.next();
 			System.out.print("PW : ");

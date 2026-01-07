@@ -18,9 +18,12 @@ public class PrincessMaker_View_SignUp extends PrincessMaker_View {
 	
 	// 회원가입 화면
 	public void signUp(int select) {
+		super.clearScreen();
 		if (select == 1) {
 			PrincessMaker_DAO_SignUp dao = new PrincessMaker_DAO_SignUp();
+			System.out.println("======");
 			System.out.println("회원가입");
+			System.out.println("======");
 			System.out.print("ID : ");
 			String userId = sc.next();
 			System.out.print("PW : ");
