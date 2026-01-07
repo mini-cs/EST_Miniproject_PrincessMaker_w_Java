@@ -85,6 +85,14 @@ public class PrincessMaker_VO_Characters {
 				+ ", stress=" + stress + ", condition=" + condition + ", month=" + month + ", money=" + money
 				+ ", char_ID=" + char_ID + ", user_ID=" + user_ID + ", recent_DATE=" + recent_DATE + "]";
 	}
+	
+	
+	// 생성자
+	public PrincessMaker_VO_Characters() {
+		
+	}
+	
+	
 	public PrincessMaker_VO_Characters(String name, int age, int stamina, int iq, int stress, String condition,
 			int month, int money, int char_ID, String user_ID, String recent_DATE) {
 		super();
