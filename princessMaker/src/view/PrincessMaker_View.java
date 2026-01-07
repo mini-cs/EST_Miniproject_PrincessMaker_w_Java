@@ -40,6 +40,14 @@ public class PrincessMaker_View {
 	}
 	
 	
+	public void delay_2() {
+		try {
+		    Thread.sleep(2000); // 2초간 멈춤
+		} catch (InterruptedException e) {
+		    e.printStackTrace();
+		}
+	}
+	
 	// 출력 클리어하기
 	public void clearScreen() {
         for (int i = 0; i < 50; i++) { 
