@@ -1,5 +1,37 @@
 package view;
 
-public class PrincessMaker_View_SignIn {
+import java.util.ArrayList;
 
+import DAO.PrincessMaker_DAO_SignIn;
+import model.PrincessMaker_VO;
+
+// 로그인 View
+public class PrincessMaker_View_SignIn extends PrincessMaker_View{
+	// 로그인 메뉴 보여주기
+	public void showSignIn() {
+		System.out.println("=================");
+		System.out.println("1. 로그인 / 2. 종료");
+		System.out.println("=================");
+		
+		System.out.print(">> ");
+		signIn(sc.nextInt());
+	}
+	
+	public void sginIn(int select) {
+		if (select == 1) {
+			PrincessMaker_DAO_SignIn dao = new PrincessMaker_DAO_SignIn();
+			
+			System.out.println("회원가입");
+			System.out.print("ID : ");
+			String userId = sc.next();
+			System.out.print("PW : ");
+			String userPw = sc.next();
+			System.out.print("이름 : ");
+			String userName = sc.next();
+			
+			PrincessMaker_VO vo = dao.logIn(userId, userPw);
+			
+		}
+		else super.showExit();
+	}
 }

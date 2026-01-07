@@ -35,45 +35,11 @@ public class PrincessMaker_DAO_SignUp extends PrincessMaker_DAO{
 				result = true;
 			}
 		}catch(Exception e) {
-			e.printStackTrace();
+			result = false;
 		}
 		
 		// 5. 해제
 		super.releaseResource();
 		return result;
 	}	
-	
-	// SELECT 회원조회
-	public PrincessMaker_VO select(String id, String pw) {
-		PrincessMaker_VO result = null;
-		// 1. 드라이버 로드 -> 생성자에서 실행
-		// 2. 연결
-		setConnection();
-		// 3. SQL 작성 - SELECT
-		String sql = "SELECT USER_ID, USER_PW, USER_PW, USER_NAME FROM USERS WHERE USER_ID = ? AND USER_PW = ?";
-		
-		// 4. 실행 후 처리
-		try {
-			psmt = conn.prepareStatement(sql);
-			
-			// 실제 값 적용
-			psmt.setString(1, id);
-			psmt.setString(2, pw);
-			
-			// 실행
-			rs = psmt.executeQuery();
-			while(rs.next()) {
-				String userId = rs.getString(1);
-				String userPw = rs.getString(2);
-				String userName = rs.getString(3);
-				result = new PrincessMaker_VO(userId, userPw, userName);
-			}
-		}catch(SQLException e) {
-			e.printStackTrace();
-		}
-		
-		// 5. 해제
-		releaseResource();
-		return result;
-	}
 }

@@ -23,6 +23,13 @@ public class PrincessMaker_View {
 	}
 	
 	
+	// 로그인
+	public void showSignIn() {
+		PrincessMaker_View_SignIn pmsi = new PrincessMaker_View_SignIn();
+		pmsi.showSignIn();
+	}
+	
+	
 	// 종료하기
 	public void showExit() {
 		System.out.println("종료합니다.");
