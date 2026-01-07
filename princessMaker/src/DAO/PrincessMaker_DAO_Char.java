@@ -16,7 +16,7 @@ public class PrincessMaker_DAO_Char extends PrincessMaker_DAO{
 		// 2. 연결
 		setConnection();
 		// 3. SQL 작성 - SELECT
-		String sql = "SELECT CHAR_NAME, AGE, STAMINA, IQ, STRESS, FROM USERS WHERE USER_ID = ? AND USER_PW = ?";
+		String sql = "SELECT CHAR_ID, CHAR_NAME, AGE, STAMINA, IQ, STRESS, CONDITION, MONTH, MONEY, RECENT_DATE FROM CHARACTERS WHERE USER_ID = ?";
 		
 		// 4. 실행 후 처리
 		try {
@@ -31,7 +31,7 @@ public class PrincessMaker_DAO_Char extends PrincessMaker_DAO{
 				String userId = rs.getString(1);
 				String userPw = rs.getString(2);
 				String userName = rs.getString("USER_NAME");
-				result = new PrincessMaker_VO_Users(userId, userPw, userName);
+				result = new PrincessMaker_VO_Characters(userId, userPw, userName);
 			}
 		}catch(SQLException e) {
 			result = null;
