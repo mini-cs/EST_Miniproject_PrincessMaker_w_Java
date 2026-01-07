@@ -17,7 +17,7 @@ public class PrincessMaker_View_SignIn extends PrincessMaker_View{
 		signIn(sc.nextInt());
 	}
 	
-	public void sginIn(int select) {
+	public void signIn(int select) {
 		if (select == 1) {
 			PrincessMaker_DAO_SignIn dao = new PrincessMaker_DAO_SignIn();
 			
