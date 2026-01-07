@@ -5,8 +5,6 @@ import model.PrincessMaker_VO_Users;
 
 // 로그인 View
 public class PrincessMaker_View_SignIn extends PrincessMaker_View{
-	
-	
 	// 로그인 메뉴 보여주기
 	public void showSignIn() {
 		super.clearScreen();

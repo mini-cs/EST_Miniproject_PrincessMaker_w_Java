@@ -1,7 +1,11 @@
 package model;
 
-public class PrincessMaker_VO_Characters {
-	private String name;
+import java.time.LocalDateTime;
+
+public class PrincessMaker_VO_Characters extends PrincessMaker_VO_Users{
+	private String user_ID;
+	private int char_ID;
+	private String char_NAME;
 	private int age;
 	private int stamina;
 	private int iq;
@@ -9,15 +13,26 @@ public class PrincessMaker_VO_Characters {
 	private String condition;
 	private int month;
 	private int money;
-	private int char_ID;
-	private String user_ID;
-	private String recent_DATE;
+	private LocalDateTime recent_DATE;
 	
-	public String getName() {
-		return name;
+	// getter	// setter
+	public String getUser_ID() {
+		return user_ID;
 	}
-	public void setName(String name) {
-		this.name = name;
+	public void setUser_ID(String user_ID) {
+		this.user_ID = user_ID;
+	}
+	public int getChar_ID() {
+		return char_ID;
+	}
+	public void setChar_ID(int char_ID) {
+		this.char_ID = char_ID;
+	}
+	public String getChar_NAME() {
+		return char_NAME;
+	}
+	public void setChar_NAME(String char_NAME) {
+		this.char_NAME = char_NAME;
 	}
 	public int getAge() {
 		return age;
@@ -61,42 +76,29 @@ public class PrincessMaker_VO_Characters {
 	public void setMoney(int money) {
 		this.money = money;
 	}
-	public int getChar_ID() {
-		return char_ID;
-	}
-	public void setChar_ID(int char_ID) {
-		this.char_ID = char_ID;
-	}
-	public String getUser_ID() {
-		return user_ID;
-	}
-	public void setUser_ID(String user_ID) {
-		this.user_ID = user_ID;
-	}
-	public String getRecent_DATE() {
+	public LocalDateTime getRecent_DATE() {
 		return recent_DATE;
 	}
-	public void setRecent_DATE(String recent_DATE) {
+	public void setRecent_DATE(LocalDateTime recent_DATE) {
 		this.recent_DATE = recent_DATE;
 	}
+	
+	// toString
 	@Override
 	public String toString() {
-		return "PrincessMaker_VO_Characters [name=" + name + ", age=" + age + ", stamina=" + stamina + ", iq=" + iq
-				+ ", stress=" + stress + ", condition=" + condition + ", month=" + month + ", money=" + money
-				+ ", char_ID=" + char_ID + ", user_ID=" + user_ID + ", recent_DATE=" + recent_DATE + "]";
+		return "PrincessMaker_VO_Characters [user_ID=" + user_ID + ", char_ID=" + char_ID + ", char_NAME=" + char_NAME
+				+ ", age=" + age + ", stamina=" + stamina + ", iq=" + iq + ", stress=" + stress + ", condition="
+				+ condition + ", month=" + month + ", money=" + money + ", recent_DATE=" + recent_DATE + "]";
 	}
 	
-	
-	// 생성자
-	public PrincessMaker_VO_Characters() {
-		
-	}
-	
-	
-	public PrincessMaker_VO_Characters(String name, int age, int stamina, int iq, int stress, String condition,
-			int month, int money, int char_ID, String user_ID, String recent_DATE) {
+	// 최초 생성자 - 초기값 작성하기
+	public PrincessMaker_VO_Characters(String user_ID, int char_ID,
+			String char_NAME, int age, int stamina, int iq, int stress, String condition, int month, int money,
+			LocalDateTime recent_DATE) {
 		super();
-		this.name = name;
+		this.user_ID = user_ID;
+		this.char_ID = char_ID;
+		this.char_NAME = char_NAME;
 		this.age = age;
 		this.stamina = stamina;
 		this.iq = iq;
@@ -104,9 +106,11 @@ public class PrincessMaker_VO_Characters {
 		this.condition = condition;
 		this.month = month;
 		this.money = money;
-		this.char_ID = char_ID;
-		this.user_ID = user_ID;
 		this.recent_DATE = recent_DATE;
 	}
+	
+	public PrincessMaker_VO_Characters() {
+	}
+
 	
 }

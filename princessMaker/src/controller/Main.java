@@ -1,8 +1,10 @@
 package controller;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 import DAO.PrincessMaker_DAO;
+import basic.EstUsersVO;
 import view.PrincessMaker_View;
 
 public class Main {
@@ -40,8 +42,8 @@ public class Main {
 					int choice_Char = view.showCharMenu();
 					switch(choice_Char) {
 					case 1:
-						// 1. 캐릭터 로드
-						
+						view.showCharLoad();
+						break;
 					
 					case 2:
 						// 2. 새로시작
@@ -49,27 +51,31 @@ public class Main {
 						// 3. 종료
 						break OuterLoop;	// 지정된 라벨(OuterLoop)을 가진 루프를 즉시 종료
 					}	
-					int choice_Schedule = view.showScheduleMenu();
-					
-					switch(choice_Schedule) {
-					case 1:
-						// 1. 교육
-					
-					case 2:
-						// 2. 아르바이트
-					case 3:
-						// 3. 휴식
-					case 4:
-						// 4. 이벤트 - 수확제
-					case 5:
-						// 5. 이벤트 - 무도회
-					case 6:
-						// 6. 이벤트 - 아픔
-					}
 				}
 			}
+			// 캐릭터 로드 성공 후
+			if (view.loadFlag == true) {
+				int choice_Schedule = view.showScheduleMenu();
+				
+				switch(choice_Schedule) {
+				case 1:
+					// 1. 교육
+				
+				case 2:
+					// 2. 아르바이트
+				case 3:
+					// 3. 휴식
+				case 4:
+					// 4. 이벤트 - 수확제
+				case 5:
+					// 5. 이벤트 - 무도회
+				case 6:
+					// 6. 이벤트 - 아픔
+				}
+			}
+
+
 		}
-	
 	}
 	
 }

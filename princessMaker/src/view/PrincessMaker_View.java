@@ -5,7 +5,7 @@ import java.util.Scanner;
 public class PrincessMaker_View {
 	protected Scanner sc = new Scanner(System.in);
 	
-	public boolean loginFlag = false;
+	public boolean loginFlag = false, loadFlag = false;
 	
 	// 시작 메뉴 보여주기
 	public int showStartMenu() {
@@ -35,7 +35,7 @@ public class PrincessMaker_View {
 	}
 	
 	
-	// 메뉴
+	// 캐릭터 메뉴
 	public int showCharMenu() {
 		clearScreen();
 		System.out.println("===============================");
@@ -45,6 +45,13 @@ public class PrincessMaker_View {
 		System.out.print(">> ");
 		return sc.nextInt();
 	}
+	
+	// 캐릭터 로드 메뉴
+	public void showCharLoad() {
+		PrincessMaker_View_CharMenu pmcm = new PrincessMaker_View_CharMenu();
+		pmcm.showCharLoad();
+	}
+	
 	
 	
 	// 스케쥴 메뉴
