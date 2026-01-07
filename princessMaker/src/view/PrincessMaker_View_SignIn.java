@@ -26,8 +26,6 @@ public class PrincessMaker_View_SignIn extends PrincessMaker_View{
 			String userId = sc.next();
 			System.out.print("PW : ");
 			String userPw = sc.next();
-			System.out.print("이름 : ");
-			String userName = sc.next();
 			
 			PrincessMaker_VO_Users vo = dao.logIn(userId, userPw);
 
