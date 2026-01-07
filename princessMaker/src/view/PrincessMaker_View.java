@@ -33,6 +33,14 @@ public class PrincessMaker_View {
 	}
 	
 	
+	// 스케쥴 메뉴
+	public void showScheduleMenu() {
+		clearScreen();
+		PrincessMaker_View_ScheduleMenu pmsm = new PrincessMaker_View_ScheduleMenu();
+		pmsm.showScheduleMenu();
+	}
+	
+	
 	// 종료하기
 	public void showExit() {
 		clearScreen();
@@ -40,6 +48,7 @@ public class PrincessMaker_View {
 	}
 	
 	
+	// 2초 딜레이
 	public void delay_2() {
 		try {
 		    Thread.sleep(2000); // 2초간 멈춤
@@ -47,6 +56,7 @@ public class PrincessMaker_View {
 		    e.printStackTrace();
 		}
 	}
+	
 	
 	// 출력 클리어하기
 	public void clearScreen() {
