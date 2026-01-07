@@ -18,7 +18,7 @@ public class PrincessMaker_View {
 	
 	// 회원가입 
 	public void showSignUp() {
-		PrincessMaker_SignUp pmsu = new PrincessMaker_SignUp();
+		PrincessMaker_View_SignUp pmsu = new PrincessMaker_View_SignUp();
 		pmsu.showSignUp();
 	}
 	

@@ -4,7 +4,7 @@ import DAO.PrincessMaker_DAO_SignUp;
 import model.PrincessMaker_VO;
 
 // 회원가입 View
-public class PrincessMaker_SignUp extends PrincessMaker_View {
+public class PrincessMaker_View_SignUp extends PrincessMaker_View {
 	// 회원가입 메뉴 보여주기
 	public void showSignUp() {
 		System.out.println("==================");
