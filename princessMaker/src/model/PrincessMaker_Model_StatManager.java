@@ -77,6 +77,16 @@ public class PrincessMaker_Model_StatManager {
 
     // 공통 패널티 및 수치 보정
     private void applyCommonPenalty(PrincessMaker_VO_Characters character) {
+    	// 1. 활동 한 번에 1개월 경과
+        character.setMonth(character.getMonth() + 1);
+
+        // 2. 12개월마다 나이 한 살 먹기
+        if (character.getMonth() % 12 == 0) {
+            character.setAge(character.getAge() + 1);
+            System.out.println("\n[이벤트] 축하합니다! " + character.getChar_NAME() + "이(가) 나이를 한 살 더 먹어 " 
+                                + character.getAge() + "살이 되었습니다! 🎉");
+        }
+    	
         // 스트레스 70 이상: 체력 -2
         if (character.getStress() >= 70) {
             character.setStamina(character.getStamina() - 2);
