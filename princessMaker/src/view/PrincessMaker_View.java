@@ -59,6 +59,17 @@ public class PrincessMaker_View {
 	}
 	
 	
+	// 게임 메뉴
+	public int showGameMenu() {
+		clearScreen();
+		System.out.println("=========================");
+		System.out.println("1. 스케줄 / 2. 저장 / 3. 종료");
+		System.out.println("=========================");
+		
+		System.out.print(">> ");
+		return sc.nextInt();
+	}
+	
 	// 스케쥴 메뉴
 	public int showScheduleMenu() {
 		clearScreen();
