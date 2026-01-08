@@ -125,7 +125,7 @@ public class PrincessMaker_DAO_Char extends PrincessMaker_DAO{
 			psmt.setString(7, vo.getCondition());
 			psmt.setInt(8, vo.getMonth());
 			psmt.setInt(9, vo.getMoney());
-			
+			psmt.setObject(10, vo.getRecent_DATE());
 			
 			// 실행
 			int resultSql = psmt.executeUpdate();
@@ -140,6 +140,5 @@ public class PrincessMaker_DAO_Char extends PrincessMaker_DAO{
 		// 5. 해제
 		super.releaseResource();
 		return result;
-		
 	}
 }
