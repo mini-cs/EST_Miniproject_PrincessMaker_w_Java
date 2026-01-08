@@ -1,10 +1,10 @@
 package controller;
 
-import java.util.ArrayList;
 import java.util.Scanner;
 
 import DAO.PrincessMaker_DAO;
-import model.PrincessMaker_VO_Users;
+import model.PrincessMaker_Model_Schedule;
+import model.PrincessMaker_VO_Characters;
 import view.PrincessMaker_View;
 
 public class Main {
@@ -14,6 +14,7 @@ public class Main {
 		
 		PrincessMaker_DAO dao = new PrincessMaker_DAO();
 		PrincessMaker_View view = new PrincessMaker_View();
+		PrincessMaker_VO_Characters character = null;
 	
 		// 게임시작시 반복문 실행
 		while(true) {
@@ -44,11 +45,11 @@ public class Main {
 					switch(choice_Char) {
 					case 1:
 						// 1. 캐릭터 로드
-						view.showCharLoad();
+						character = view.showCharLoad();
 						break;
 					case 2:
 						// 2. 새로시작
-						view.showCharCreate();
+						character = view.showCharCreate();
 						break;
 					case 3:
 						// 3. 종료
@@ -58,12 +59,17 @@ public class Main {
 					}	
 				}
 			}
+
+			PrincessMaker_Model_Schedule pmms = new PrincessMaker_Model_Schedule();
+			
 			// 캐릭터 로드 성공 후
 			if (view.loginFlag == true && view.loadFlag == true && view.gameFlag == false) {
 				while(view.loadFlag == true && view.gameFlag == false) {
+					System.out.println(character.toString());
 					int choice_Game = view.showScheduleMenu();
-					switch(choice_Game) {
-					
+					if(choice_Game ==1) {
+						// 1. 교육
+						pmms.runSchedule(choice_Game, character);
 					}
 				}	
 

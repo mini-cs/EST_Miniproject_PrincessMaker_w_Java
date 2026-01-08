@@ -3,81 +3,81 @@ package model;
 public class PrincessMaker_Model_Schedule {
 	private PrincessMaker_Model_StatManager manager = new PrincessMaker_Model_StatManager();
 
-	public boolean runSchedule(int choice, PrincessMaker_VO_Characters character) {
-		boolean isSuccess = false;
+	public PrincessMaker_VO_Characters runSchedule(int choice, PrincessMaker_VO_Characters character) {
+
 
 		// 실행 전 스트레스 체크 (이미 불량 상태라면 즉시 종료)
 		if (isBadCondition(character))
-			return true;
+			return character;
 
 		switch (choice) {
 		case 1:
-			isSuccess = startStudy(character);
+			character = startStudy(character);
 			break;
 		case 2:
-			isSuccess = startJob(character);
+			character = startJob(character);
 			break;
 		case 3:
-			isSuccess = startRest(character);
+			character = startRest(character);
 			break;
 		case 4:
-			isSuccess = startBall(character);
+			character = startBall(character);
 			break; // 무도회
 		case 5:
-			isSuccess = startHarvestFestival(character);
+			character = startHarvestFestival(character);
 			break; // 수확제
 		case 6:
-			isSuccess = startSick(character);
+			character = startSick(character);
 			break; // 아픔
 		default:
 			System.out.println("⚠️ 알 수 없는 스케줄입니다.");
-			return false;
+			return character;
 		}
 
 		// 실행 후 즉시 불량 엔딩 조건 체크 (90점 이상)
 		if (isBadCondition(character)) {
 			showEnding(character); // 엔딩 화면 출력
-			return true;
+			return character;
 		}
 
-		return isSuccess;
+		return character;
 	}
 
 	// --- [세부 활동 로직] ---
 
-	private boolean startStudy(PrincessMaker_VO_Characters character) {
+	private PrincessMaker_VO_Characters startStudy(PrincessMaker_VO_Characters character) {
 		if (manager.canStudy(character)) {
-			manager.performStudy(character);
+			character = manager.performStudy(character);
 			System.out.println("📚 [교육] " + character.getChar_NAME() + "이(가) 공부를 통해 한층 더 똑똑해졌습니다!");
-			return true;
+			return character;
 		}
 		System.out.println("❌ " + character.getChar_NAME() + ": \"교육비가 부족한 것 같아요. 일하러 가볼까요?\"");
-		return false;
+		return character;
 	}
 
-	private boolean startJob(PrincessMaker_VO_Characters character) {
+	private PrincessMaker_VO_Characters startJob(PrincessMaker_VO_Characters character) {
 		if (manager.canJob(character)) {
 			manager.performJob(character);
 			System.out.println("💰 [알바] " + character.getChar_NAME() + "이(가) 열심히 일해서 돈을 벌었습니다!");
-			return true;
+			return character;
 		}
 		System.out.println("❌ " + character.getChar_NAME() + ": \"체력이 바닥나서 기운이 하나도 없어요. 좀 쉬어야겠어요..\"");
-		return false;
+		return character;
 	}
 
-	private boolean startRest(PrincessMaker_VO_Characters character) {
+	private PrincessMaker_VO_Characters startRest(PrincessMaker_VO_Characters character) {
 		if (manager.canRest(character)) {
 			manager.performRest(character);
 			System.out.println("🛌 [휴식] " + character.getChar_NAME() + "이(가) 푹 쉬고 스트레스를 풀었습니다!");
-			return true;
+			return character;
 		}
 		System.out.println("❌ [실패] 휴식을 취하기엔 지갑이 너무 가벼워요. 일하러 가볼까요?");
-		return false;
+		return character;
 	}
 
 	// --- [자동 발생 및 특수 이벤트] ---
 
-	private boolean startHarvestFestival(PrincessMaker_VO_Characters character) {
+	private PrincessMaker_VO_Characters startHarvestFestival(PrincessMaker_VO_Characters character) {
 		System.out.println("\n🌾 [이벤트] 가을 수확제 요리대회에 참가합니다!");
 		if (character.getIq() >= 60) {
 			character.setMoney(character.getMoney() + 200);
@@ -88,28 +88,28 @@ public class PrincessMaker_Model_Schedule {
 			System.out.println("🍱 아쉽게 우승은 못했지만 축제를 즐겁게 즐겼습니다.");
 		}
 		character.setMonth(character.getMonth() + 1);
-		return true;
+		return character;
 	}
 
-	private boolean startBall(PrincessMaker_VO_Characters character) {
+	private PrincessMaker_VO_Characters startBall(PrincessMaker_VO_Characters character) {
 		if (character.getMoney() < 100) {
 			System.out.println("👗 드레스 대여비가 없어 무도회에 가지 못했습니다.");
-			return false;
+			return character;
 		}
 		System.out.println("\n✨ [이벤트] 화려한 왕궁 무도회에 참석하여 스트레스를 날렸습니다!");
 		character.setMoney(character.getMoney() - 100);
 		character.setStress(0);
 		character.setMonth(character.getMonth() + 1);
-		return true;
+		return character;
 	}
 
-	private boolean startSick(PrincessMaker_VO_Characters character) {
+	private PrincessMaker_VO_Characters startSick(PrincessMaker_VO_Characters character) {
 		System.out.println("\n🤒 [이벤트] 과로로 쓰러졌습니다! 병원에서 한 달간 치료받습니다.");
 		character.setStamina(character.getStamina() - 15);
 		character.setMoney(character.getMoney() - 50);
 		character.setStress(character.getStress() - 5);
 		character.setMonth(character.getMonth() + 1);
-		return true;
+		return character;
 	}
 
 	// --- [엔딩 판독 로직] ---
