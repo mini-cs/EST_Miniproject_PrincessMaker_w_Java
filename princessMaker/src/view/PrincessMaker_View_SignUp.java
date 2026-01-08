@@ -21,8 +21,8 @@ public class PrincessMaker_View_SignUp extends PrincessMaker_View {
 		System.out.print("이름 : ");
 		String userName = sc.next();
 		
-		PrincessMaker_VO_Users vo = new PrincessMaker_VO_Users(userId, userPw, userName);
-		boolean result = dao.insert_signUp(vo);
+		PrincessMaker_VO_Users user = new PrincessMaker_VO_Users(userId, userPw, userName);
+		boolean result = dao.insert_signUp(user);
 		
 		super.clearScreen();
 		

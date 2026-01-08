@@ -1,7 +1,7 @@
 package model;
 
 public class PrincessMaker_VO_Users {
-	protected String userId;
+	private String userId;
 	private String userPw;
 	private String userName;
 	
@@ -37,13 +37,11 @@ public class PrincessMaker_VO_Users {
 	
 	// 기본 생성자 
 	public PrincessMaker_VO_Users(String userId, String userPw, String userName) {
-		super();
 		this.userId = userId;
 		this.userPw = userPw;
 		this.userName = userName;
 	}
 	
 	public PrincessMaker_VO_Users() {
-		super();
 	}
 }
