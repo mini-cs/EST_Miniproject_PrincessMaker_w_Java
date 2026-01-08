@@ -4,7 +4,6 @@ import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 
-import basic.EstUsersVO;
 import model.PrincessMaker_VO_Characters;
 import model.PrincessMaker_VO_Users;
 import view.PrincessMaker_View_SignIn;
@@ -26,7 +25,6 @@ public class PrincessMaker_DAO_Char extends PrincessMaker_DAO{
 			
 			// 실제 값 적용
 			psmt.setString(1, id);
-			System.out.println(id);
 			
 			rs = psmt.executeQuery();
 			
