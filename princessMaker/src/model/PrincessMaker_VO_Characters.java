@@ -116,5 +116,13 @@ public class PrincessMaker_VO_Characters extends PrincessMaker_VO_Users{
 	public PrincessMaker_VO_Characters(String id, String name) {
 		this.user_ID = id;
 		this.char_NAME = name;
+		this.age = ?;
+		this.stamina = ?;
+		this.iq = ?;
+		this.stress = ?;
+		this.condition = ?;
+		this.month = ?;
+		this.money = ?;
+		this.recent_DATE = ?;
 	}
 }
