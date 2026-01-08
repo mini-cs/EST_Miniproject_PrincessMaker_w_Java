@@ -20,7 +20,7 @@ public class PrincessMaker_Model_StatManager {
 
 	// 실행용 메서드 : 실제 수치 변경
 	// 1. 공부
-	public void performStudy(PrincessMaker_VO_Characters character) {
+	public PrincessMaker_VO_Characters performStudy(PrincessMaker_VO_Characters character) {
 
 		// 지능 증가량 계산(스트레스 패널티 적용)
 		int iqGain = getRandom(8, 12);
@@ -33,7 +33,8 @@ public class PrincessMaker_Model_StatManager {
         character.setStress(character.getStress() + getRandom(3, 6));
         character.setMoney(character.getMoney() - 30);
 
-        applyCommonPenalty(character);
+        character = applyCommonPenalty(character);
+        return character;
     }
 	
 	// 2. 알바하기
@@ -63,7 +64,7 @@ public class PrincessMaker_Model_StatManager {
     }
 
     // 공통 패널티 및 수치 보정
-    private void applyCommonPenalty(PrincessMaker_VO_Characters character) {
+    private PrincessMaker_VO_Characters applyCommonPenalty(PrincessMaker_VO_Characters character) {
     	// 1. 활동 한 번에 1개월 경과
         character.setMonth(character.getMonth() + 1);
 
@@ -89,6 +90,7 @@ public class PrincessMaker_Model_StatManager {
         if (character.getStamina() < 0) character.setStamina(0);
         if (character.getStress() < 0) character.setStress(0);
         if (character.getMoney() < 0) character.setMoney(0);
+        return character;
     }
 
     private int getRandom(int min, int max) {

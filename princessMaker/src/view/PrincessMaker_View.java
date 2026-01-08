@@ -3,6 +3,7 @@ package view;
 import java.util.Scanner;
 
 import model.PrincessMaker_Model_Schedule;
+import model.PrincessMaker_VO_Characters;
 
 public class PrincessMaker_View {
 	protected Scanner sc = new Scanner(System.in);
@@ -51,15 +52,15 @@ public class PrincessMaker_View {
 	}
 	
 	// 캐릭터 로드 메뉴
-	public void showCharLoad() {
+	public PrincessMaker_VO_Characters showCharLoad() {
 		PrincessMaker_View_CharMenu pmcm = new PrincessMaker_View_CharMenu();
-		pmcm.showCharLoad();
+		return pmcm.showCharLoad();
 	}
 	
 	// 캐릭터 생성 메뉴
-	public void showCharCreate() {
+	public PrincessMaker_VO_Characters showCharCreate() {
 		PrincessMaker_View_CharMenu pmcm = new PrincessMaker_View_CharMenu();
-		pmcm.createChar();
+		return pmcm.createChar();
 	}
 	
 	
