@@ -22,15 +22,15 @@ public class Main {
 				int choice_Start = view.showStartMenu();
 				switch(choice_Start) {
 				case 1:
-					// 회원가입
+					// 1. 회원가입
 					view.showSignUp();
 					break;
 				case 2:
-					// 로그인
+					// 2. 로그인
 					view.showSignIn();
 					break;
 				default:
-					// 게임종료
+					// 3. 게임종료
 					view.showExit();
 					System.exit(0);
 					break;
@@ -60,7 +60,7 @@ public class Main {
 			}
 			// 캐릭터 로드 성공 후
 			if (view.loginFlag == true && view.loadFlag == true && view.gameFlag == false) {
-				while(view.gameFlag == true) {
+				while(view.loadFlag == true && view.gameFlag == false) {
 					int choice_Game = view.showScheduleMenu();
 					switch(choice_Game) {
 					
