@@ -2,10 +2,14 @@ package view;
 
 import java.util.Scanner;
 
+import model.PrincessMaker_Model_Schedule;
+
 public class PrincessMaker_View {
 	protected Scanner sc = new Scanner(System.in);
 	
-	public static boolean loginFlag = false, loadFlag = false;
+	public static boolean loginFlag = false, loadFlag = false, gameFlag = false;
+	
+	public static String loginUser;
 	
 	// 시작 메뉴 보여주기
 	public int showStartMenu() {
@@ -59,23 +63,17 @@ public class PrincessMaker_View {
 	}
 	
 	
-	// 게임 메뉴
-	public int showGameMenu() {
-		clearScreen();
-		System.out.println("=========================");
-		System.out.println("1. 스케줄 / 2. 저장 / 3. 종료");
-		System.out.println("=========================");
-		
-		System.out.print(">> ");
-		return sc.nextInt();
+	public void showGameMenu() {
+		PrincessMaker_Model_Schedule pms = new PrincessMaker_Model_Schedule();
+		pms.runSchedule(0, null)
 	}
 	
 	// 스케쥴 메뉴
 	public int showScheduleMenu() {
 		clearScreen();
-		System.out.println("============================");
-		System.out.println("1. 교육 / 2. 아르바이트 / 3. 휴식");
-		System.out.println("============================");
+		System.out.println("=====================================");
+		System.out.println("1. 교육 / 2. 아르바이트 / 3. 휴식 / 4. 저장");
+		System.out.println("=====================================");
 		
 		System.out.print(">> ");
 		return sc.nextInt();

@@ -59,21 +59,11 @@ public class Main {
 				}
 			}
 			// 캐릭터 로드 성공 후
-			if (view.loginFlag == true && view.loadFlag == true) {
-				while(view.loginFlag == true && view.loadFlag == true) {
-					int choice_Game = view.showGameMenu();
+			if (view.loginFlag == true && view.loadFlag == true && view.gameFlag == false) {
+				while(view.gameFlag == true) {
+					int choice_Game = view.showScheduleMenu();
 					switch(choice_Game) {
-					case 1:
-						// 1. 스케줄
-						
-					case 2:
-						// 2. 저장
-					case 3:
-						// 3. 종료
-						view.showExit();
-						System.exit(0);
-						break;
-					}
+					
 				}
 			}	
 

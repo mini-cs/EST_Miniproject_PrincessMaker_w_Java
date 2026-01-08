@@ -12,11 +12,10 @@ public class PrincessMaker_View_CharMenu extends PrincessMaker_View {
 	
 	PrincessMaker_DAO_Char dao = new PrincessMaker_DAO_Char();
 	
-	private static String loginUser;
-	
+
 	// 로그인 아이디 가져오기
 	public void charLoginUser(PrincessMaker_VO_Users user) {
-		this.loginUser = user.getUserId();
+		super.loginUser = user.getUserId();
 	}
 	
 	// 캐릭터 전체 로드
