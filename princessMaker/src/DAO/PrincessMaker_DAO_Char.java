@@ -108,7 +108,7 @@ public class PrincessMaker_DAO_Char extends PrincessMaker_DAO{
 		super.setConnection();
 		
 		// 3. SQL 작성 - INSERT
-		String sql = "INSERT INTO CHARACTERS(USER_ID, CHAR_ID, CHAR_NAME, AGE, STAMINA, IQ, STRESS, CONDITION, MONTH, MONEY, RECENT_DATE) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+		String sql = "INSERT INTO CHARACTERS(USER_ID, CHAR_ID, CHAR_NAME, AGE, STAMINA, IQ, STRESS, CONDITION, MONTH, MONEY, RECENT_DATE) VALUES(?, emp_seq.NEXTVAL, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 		
 		// 4. 실행 후 처리
 		try {
@@ -117,8 +117,15 @@ public class PrincessMaker_DAO_Char extends PrincessMaker_DAO{
 			
 			// 실제 값 적용
 			psmt.setString(1, vo.getUserId());
-			psmt.setString(2, vo.getUserPw());
-			psmt.setString(3, vo.getChar_NAME());
+			psmt.setString(2, vo.getChar_NAME());
+			psmt.setInt(3, vo.getAge());
+			psmt.setInt(4, vo.getStamina());
+			psmt.setInt(5, vo.getIq());
+			psmt.setInt(6, vo.getStress());
+			psmt.setString(7, vo.getCondition());
+			psmt.setInt(8, vo.getMonth());
+			psmt.setInt(9, vo.getMoney());
+			
 			
 			// 실행
 			int resultSql = psmt.executeUpdate();
