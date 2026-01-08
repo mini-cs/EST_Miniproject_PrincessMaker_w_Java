@@ -123,6 +123,6 @@ public class PrincessMaker_VO_Characters extends PrincessMaker_VO_Users{
 		this.condition = "보통";
 		this.month = 1;
 		this.money = 300;
-		this.recent_DATE = java.time.LocalDateTime.now();
+		this.recent_DATE = LocalDateTime.now();
 	}
 }
