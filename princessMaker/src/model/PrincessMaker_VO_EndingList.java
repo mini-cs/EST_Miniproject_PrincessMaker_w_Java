@@ -37,7 +37,6 @@ public class PrincessMaker_VO_EndingList {
 	
 	
 	public PrincessMaker_VO_EndingList(int ending_ID, String end_NAME, String end_ACSIIART) {
-		super();
 		this.ending_ID = ending_ID;
 		this.end_NAME = end_NAME;
 		this.end_ACSIIART = end_ACSIIART;

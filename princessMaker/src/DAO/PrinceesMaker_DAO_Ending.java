@@ -4,7 +4,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-import basic.EstUsersVO;
 import model.PrincessMaker_VO_EndingList;
 
 public class PrinceesMaker_DAO_Ending extends PrincessMaker_DAO{
@@ -15,7 +14,7 @@ public class PrinceesMaker_DAO_Ending extends PrincessMaker_DAO{
 		// 2. 연결
 		setConnection();
 		// 3. SQL 작성 - SELECT
-		String sql = "SELECT ENDING_ID, END_NAME, END_ASCIIART FROM ENDINGLIST";
+		String sql = "SELECT ENDING_ID, END_NAME, END_ASCIIART FROM END";
 		
 		// 실행 
 		try {
@@ -30,11 +29,12 @@ public class PrinceesMaker_DAO_Ending extends PrincessMaker_DAO{
 				}
 				
 				int endingId = rs.getInt("ENDING_ID");
-				String endName = rs.getString("ENDING_NAME");
-				String asciiArt = rs.getString("art_content");
+				String endName = rs.getString("END_NAME");
+				String asciiArt = rs.getString("END_ASCIIART");
 				result.add(new PrincessMaker_VO_EndingList(endingId, endName, asciiArt));
 			}
 		}catch(SQLException e) {
+			e.printStackTrace();
 			result = null;
 		}
 		

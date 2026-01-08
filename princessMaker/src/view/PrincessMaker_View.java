@@ -16,9 +16,9 @@ public class PrincessMaker_View {
 	// 시작 메뉴 보여주기
 	public int showStartMenu() {
 		clearScreen();
-		System.out.println("============================");
-		System.out.println("1. 회원가입 / 2. 로그인 / 3. 종료");
-		System.out.println("============================");
+		System.out.println("=====================================");
+		System.out.println("1. 회원가입 / 2. 로그인 / 3. 엔딩 / 4. 종료");
+		System.out.println("=====================================");
 		
 		System.out.print(">> ");
 		return sc.nextInt();
@@ -82,6 +82,7 @@ public class PrincessMaker_View {
 	}
 	
 	
+	// 엔딩 선택시
 	public PrincessMaker_VO_EndingList showEndingList() {
 		View_Ending ve = new View_Ending();
 		return ve.showEndingList();
