@@ -4,13 +4,13 @@ import java.util.ArrayList;
 
 import DAO.PrinceesMaker_DAO_Ending;
 import DAO.PrincessMaker_DAO;
-import model.PrincessMaker_VO_Characters;
 import model.PrincessMaker_VO_EndingList;
 import view.PrincessMaker_View;
 
-public class Main2 {
+public class Ending {
 
 	public static void main(String[] args) {
+		// TODO Auto-generated method stub
 		PrincessMaker_DAO dao = new PrincessMaker_DAO();
 		PrincessMaker_View view = new PrincessMaker_View();
 		PrinceesMaker_DAO_Ending daoE = new PrinceesMaker_DAO_Ending();
@@ -26,4 +26,6 @@ public class Main2 {
 		System.out.println("-----------------------------------------------------------------");
 		
 	}
+	
+
 }
