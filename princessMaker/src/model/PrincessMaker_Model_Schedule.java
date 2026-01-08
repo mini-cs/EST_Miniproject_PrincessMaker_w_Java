@@ -21,11 +21,11 @@ public class PrincessMaker_Model_Schedule {
 			isSuccess = startRest(character);
 			break;
 		case 4:
-			isSuccess = startHarvestFestival(character);
-			break; // 수확제
-		case 5:
 			isSuccess = startBall(character);
 			break; // 무도회
+		case 5:
+			isSuccess = startHarvestFestival(character);
+			break; // 수확제
 		case 6:
 			isSuccess = startSick(character);
 			break; // 아픔
