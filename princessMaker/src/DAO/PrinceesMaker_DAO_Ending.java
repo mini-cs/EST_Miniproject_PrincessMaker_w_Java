@@ -2,11 +2,13 @@ package DAO;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Scanner;
 
+import basic.EstUsersVO;
 import model.PrincessMaker_VO_EndingList;
 
 public class PrinceesMaker_DAO_Ending extends PrincessMaker_DAO{
-	// SELECT 캐릭터 전체 로드
+	// SELECT 엔딩 전체 로드
 	public ArrayList<PrincessMaker_VO_EndingList> loadAll() {
 		ArrayList<PrincessMaker_VO_EndingList> result = null;
 		// 1. 드라이버 로드 -> 생성자에서 실행
@@ -38,6 +40,49 @@ public class PrinceesMaker_DAO_Ending extends PrincessMaker_DAO{
 		
 		// 5. 해제
 		releaseResource();
+		return result;
+	}
+	
+	
+	// INSERT 엔딩 넣기
+	public boolean insertEnding() {
+		boolean result = false;
+		
+		// 1. 드라이버 로드 -> 생성자에서 실행
+		// 2. 연결
+		setConnection();
+		
+		// 3. SQL 작성 - INSERT
+		String sql = "INSERT INTO ENDINGLIST(ENDING_ID, END_NAME, END_ASCIIART) VALUES(ENDING_ID_SEQ, ?, ?)";
+		
+		// 4. 실행 후 처리
+		try {
+			// psmt 준비
+			psmt = conn.prepareStatement(sql);
+			
+			Scanner sc = new Scanner(System.in);
+			System.out.print("엔딩 이름 >> ");
+			String name = sc.next();
+			System.out.println("아스키아트");
+			String acsiiARt = sc.next();
+			
+			// 실제 값 적용
+			psmt.setString(1, name);
+			psmt.setString(2, acsiiARt);
+			
+			// 실행
+			int resultSql = psmt.executeUpdate();
+			
+			if (resultSql > 0) {
+				result = true;
+			}
+		}catch(Exception e) {
+			e.printStackTrace();
+		}
+		
+		// 5. 해제
+		releaseResource();
+		
 		return result;
 	}
 }
