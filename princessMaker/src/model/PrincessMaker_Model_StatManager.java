@@ -18,7 +18,6 @@ public class PrincessMaker_Model_StatManager {
 		return character.getMoney() >= 20;
 	}
 
-	
 	// 실행용 메서드 : 실제 수치 변경
 	// 1. 공부
 	public void performStudy(PrincessMaker_VO_Characters character) {
