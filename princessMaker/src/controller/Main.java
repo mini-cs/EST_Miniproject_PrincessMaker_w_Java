@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 import DAO.PrincessMaker_DAO;
-import basic.EstUsersVO;
 import view.PrincessMaker_View;
 
 public class Main {
@@ -21,38 +20,42 @@ public class Main {
 			// 게임시작 직후
 			int choice_Start = view.showStartMenu();
 			
-			switch(choice_Start) {
-			case 1:
-				// 회원가입
-				view.showSignUp();
-				break;
-			case 2:
-				// 로그인
-				view.showSignIn();
-				break;
-			default:
-				// 게임종료
-				view.showExit();
-				System.exit(0);
-				break;
-			}
+			if(view.loginFlag == false)	
+				switch(choice_Start) {
+				case 1:
+					// 회원가입
+					view.showSignUp();
+					break;
+				case 2:
+					// 로그인
+					view.showSignIn();
+					break;
+				default:
+					// 게임종료
+					view.showExit();
+					System.exit(0);
+					break;
+				}
 			
 			// 로그인 성공 후
-			while(view.loginFlag) {
-				int choice_Char = view.showCharMenu();
-				switch(choice_Char) {
-				case 1:
-					view.showCharLoad();
-					break;
-				
-				case 2:
-					// 2. 새로시작
-				case 3:
-					// 3. 종료
-					view.loginFlag = false;
-					break;					
-				}	
-			}
+			if(view.loginFlag == true)	
+				while(view.loginFlag) {
+					int choice_Char = view.showCharMenu();
+					switch(choice_Char) {
+					case 1:
+						// 1. 캐릭터 로드
+						view.showCharLoad();
+						break;
+					case 2:
+						// 2. 새로시작
+						view.showCharCreate();
+						break;
+					case 3:
+						// 3. 뒤로가기
+						view.loginFlag = false;
+						break;					
+					}	
+				}
 		
 			// 캐릭터 로드 성공 후
 			if (view.loadFlag == true) {
