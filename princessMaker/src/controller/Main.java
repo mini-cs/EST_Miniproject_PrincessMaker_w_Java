@@ -18,9 +18,8 @@ public class Main {
 		// 게임시작시 반복문 실행
 		while(true) {
 			// 게임시작 직후
-			int choice_Start = view.showStartMenu();
-			
-			if(view.loginFlag == false)	
+			if(view.loginFlag == false)	{
+				int choice_Start = view.showStartMenu();
 				switch(choice_Start) {
 				case 1:
 					// 회원가입
@@ -36,9 +35,10 @@ public class Main {
 					System.exit(0);
 					break;
 				}
-			
+				System.out.println(view.loginFlag);
+			}
 			// 로그인 성공 후
-			if(view.loginFlag == true)	
+			if(view.loginFlag == true)	{
 				while(view.loginFlag) {
 					int choice_Char = view.showCharMenu();
 					switch(choice_Char) {
@@ -56,7 +56,7 @@ public class Main {
 						break;					
 					}	
 				}
-		
+			}
 			// 캐릭터 로드 성공 후
 			if (view.loadFlag == true) {
 				int choice_Schedule = view.showScheduleMenu();

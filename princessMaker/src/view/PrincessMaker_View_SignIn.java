@@ -34,4 +34,5 @@ public class PrincessMaker_View_SignIn extends PrincessMaker_View{
 		
 		super.delay_2();
 	}
+
 }
