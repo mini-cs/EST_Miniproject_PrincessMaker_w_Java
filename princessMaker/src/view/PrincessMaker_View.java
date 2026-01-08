@@ -4,6 +4,7 @@ import java.util.Scanner;
 
 import model.PrincessMaker_Model_Schedule;
 import model.PrincessMaker_VO_Characters;
+import model.PrincessMaker_VO_EndingList;
 
 public class PrincessMaker_View {
 	protected Scanner sc = new Scanner(System.in);
@@ -78,6 +79,12 @@ public class PrincessMaker_View {
 		
 		System.out.print(">> ");
 		return sc.nextInt();
+	}
+	
+	
+	public PrincessMaker_VO_EndingList showEndingList() {
+		View_Ending ve = new View_Ending();
+		return ve.showEndingList();
 	}
 	
 	

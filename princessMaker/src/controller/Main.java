@@ -30,8 +30,12 @@ public class Main {
 					// 2. 로그인
 					view.showSignIn();
 					break;
+				case 3:
+					// 3. 엔딩
+					view.showEndingList();
+					break;
 				default:
-					// 3. 게임종료
+					// 4. 게임종료
 					view.showExit();
 					System.exit(0);
 					break;
