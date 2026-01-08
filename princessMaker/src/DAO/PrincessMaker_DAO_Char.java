@@ -4,6 +4,7 @@ import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 
+import basic.EstUsersVO;
 import model.PrincessMaker_VO_Characters;
 import model.PrincessMaker_VO_Users;
 import view.PrincessMaker_View_SignIn;
@@ -140,6 +141,48 @@ public class PrincessMaker_DAO_Char extends PrincessMaker_DAO{
 		
 		// 5. 해제
 		super.releaseResource();
+		return result;
+	}
+	
+	
+	// UPDATE 캐릭터 덮어쓰기
+	public boolean charUpdate(PrincessMaker_VO_Characters vo) {
+		boolean result = false;
+		
+		// 1. 드라이버 로드 -> 생성자에서 실행
+		// 2. 연결
+		setConnection();
+		
+		// 3. SQL 작성 - UPDATE
+		String sql = "UPDATE CHARACTERS SET AGE = ?, STAMINA = ?, IQ = ?, STRESS = ?, CONDITION = ?, MONTH = ?, MONEY = ?, RECENT_DATE = ? WHERE CHAR_ID = ? ";
+		
+		// 4. 실행 후 처리
+		try {
+			psmt = conn.prepareStatement(sql);
+			
+			// 실제 값 적용
+			psmt.setInt(1, vo.getAge());
+			psmt.setInt(2, vo.getStamina());
+			psmt.setInt(3, vo.getIq());
+			psmt.setInt(4, vo.getStress());
+			psmt.setString(5, vo.getCondition());
+			psmt.setInt(6, vo.getMonth());
+			psmt.setInt(7, vo.getMoney());
+			psmt.setObject(8, LocalDateTime.now());
+			psmt.setInt(9, vo.getChar_ID());
+			
+			// 실행
+			int resultSql = psmt.executeUpdate();
+			
+			if (resultSql > 0) {
+				result = true;
+			}
+		}catch(Exception e) {
+			e.printStackTrace();
+		}
+		// 5. 해제
+		releaseResource();	
+		
 		return result;
 	}
 }
