@@ -55,7 +55,7 @@ public class PrincessMaker_View {
 	// 캐릭터 생성 메뉴
 	public void showCharCreate() {
 		PrincessMaker_View_CharMenu pmcm = new PrincessMaker_View_CharMenu();
-		pmcm.creatChar();
+		pmcm.createChar();
 	}
 	
 	

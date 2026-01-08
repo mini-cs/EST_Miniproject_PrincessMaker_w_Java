@@ -5,6 +5,9 @@ import model.PrincessMaker_VO_Users;
 
 // 로그인 View
 public class PrincessMaker_View_SignIn extends PrincessMaker_View{
+	// 로그인 유저 저장
+	private PrincessMaker_VO_Users loginUser;
+	
 	// 로그인 메뉴 보여주기
 	public void showSignIn() {
 		super.clearScreen();
@@ -18,21 +21,26 @@ public class PrincessMaker_View_SignIn extends PrincessMaker_View{
 		System.out.print("PW : ");
 		String userPw = sc.next();
 		
-		PrincessMaker_VO_Users vo = dao.logIn(userId, userPw);
+		loginUser = dao.logIn(userId, userPw);
 		
 		super.clearScreen();
 		
-		if(vo != null) {
-			System.out.println(vo.toString());
+		if(loginUser != null) {
+			System.out.println(loginUser.toString());
 			super.loginFlag = true;
 			super.delay_2();
-			return;
+			moveToCharLoginUser();
 		}else { 
 			System.out.println("로그인실패");
 			super.loginFlag = false;
 		}
 		
 		super.delay_2();
+	}
+	
+	public void moveToCharLoginUser() {
+		PrincessMaker_View_CharMenu view = new PrincessMaker_View_CharMenu();
+		view.charLoginUser(loginUser);
 	}
 
 }

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 import DAO.PrincessMaker_DAO;
+import model.PrincessMaker_VO_Users;
 import view.PrincessMaker_View;
 
 public class Main {
@@ -13,12 +14,11 @@ public class Main {
 		
 		PrincessMaker_DAO dao = new PrincessMaker_DAO();
 		PrincessMaker_View view = new PrincessMaker_View();
-		
 	
 		// 게임시작시 반복문 실행
 		while(true) {
 			// 게임시작 직후
-			if(view.loginFlag == false)	{
+			if(view.loginFlag == false && view.loadFlag == false)	{
 				int choice_Start = view.showStartMenu();
 				switch(choice_Start) {
 				case 1:
@@ -38,8 +38,8 @@ public class Main {
 				System.out.println(view.loginFlag);
 			}
 			// 로그인 성공 후
-			if(view.loginFlag == true)	{
-				while(view.loginFlag) {
+			if(view.loginFlag == true && view.loadFlag == false)	{
+				while(view.loginFlag == true && view.loadFlag == false) {
 					int choice_Char = view.showCharMenu();
 					switch(choice_Char) {
 					case 1:
@@ -53,6 +53,7 @@ public class Main {
 					case 3:
 						// 3. 뒤로가기
 						view.loginFlag = false;
+						view.loadFlag = false;
 						break;					
 					}	
 				}

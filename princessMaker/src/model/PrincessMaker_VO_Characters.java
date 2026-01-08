@@ -2,7 +2,7 @@ package model;
 
 import java.time.LocalDateTime;
 
-public class PrincessMaker_VO_Characters extends PrincessMaker_VO_Users{
+public class PrincessMaker_VO_Characters extends PrincessMaker_VO_Users {
 	private String user_ID;
 	private int char_ID;
 	private String char_NAME;
@@ -95,7 +95,6 @@ public class PrincessMaker_VO_Characters extends PrincessMaker_VO_Users{
 	public PrincessMaker_VO_Characters(String user_ID, int char_ID,
 			String char_NAME, int age, int stamina, int iq, int stress, String condition, int month, int money,
 			LocalDateTime recent_DATE) {
-		super();
 		this.user_ID = user_ID;
 		this.char_ID = char_ID;
 		this.char_NAME = char_NAME;
