@@ -1,5 +1,5 @@
 package view;
 
-public class PrincessMaker_View_gameMenu {
+public class PrincessMaker_View_gameMenu extends PrincessMaker_View{
 
 }

@@ -65,9 +65,9 @@ public class Main {
 					switch(choice_Game) {
 					case 1:
 						// 1. 스케줄
-					
+						
 					case 2:
-						// 2. 게임
+						// 2. 저장
 					case 3:
 						// 3. 종료
 						view.showExit();
