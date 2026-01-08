@@ -91,7 +91,7 @@ public class PrincessMaker_VO_Characters extends PrincessMaker_VO_Users{
 				+ condition + ", month=" + month + ", money=" + money + ", recent_DATE=" + recent_DATE + "]";
 	}
 	
-	// 최초 생성자 - 초기값 작성하기
+	// 기본생성자
 	public PrincessMaker_VO_Characters(String user_ID, int char_ID,
 			String char_NAME, int age, int stamina, int iq, int stress, String condition, int month, int money,
 			LocalDateTime recent_DATE) {
@@ -111,6 +111,10 @@ public class PrincessMaker_VO_Characters extends PrincessMaker_VO_Users{
 	
 	public PrincessMaker_VO_Characters() {
 	}
-
 	
+	// 캐릭터 새로 생성시 생성자
+	public PrincessMaker_VO_Characters(String id, String name) {
+		this.user_ID = id;
+		this.char_NAME = name;
+	}
 }

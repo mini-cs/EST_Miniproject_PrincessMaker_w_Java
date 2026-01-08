@@ -18,6 +18,7 @@ public class Main {
 	
 		// 게임시작시 반복문 실행
 		while(true) {
+			// 게임시작 직후
 			int choice_Start = view.showStartMenu();
 			
 			switch(choice_Start) {
@@ -30,29 +31,29 @@ public class Main {
 				view.showSignIn();
 				break;
 			default:
+				// 게임종료
 				view.showExit();
 				System.exit(0);
 				break;
 			}
 			
 			// 로그인 성공 후
-			if (view.loginFlag == true) {
-				OuterLoop: // 라벨
-				while(true) {
-					int choice_Char = view.showCharMenu();
-					switch(choice_Char) {
-					case 1:
-						view.showCharLoad();
-						break;
-					
-					case 2:
-						// 2. 새로시작
-					case 3:
-						// 3. 종료
-						break OuterLoop;	// 지정된 라벨(OuterLoop)을 가진 루프를 즉시 종료
-					}	
-				}
+			while(view.loginFlag) {
+				int choice_Char = view.showCharMenu();
+				switch(choice_Char) {
+				case 1:
+					view.showCharLoad();
+					break;
+				
+				case 2:
+					// 2. 새로시작
+				case 3:
+					// 3. 종료
+					view.loginFlag = false;
+					break;					
+				}	
 			}
+		
 			// 캐릭터 로드 성공 후
 			if (view.loadFlag == true) {
 				int choice_Schedule = view.showScheduleMenu();

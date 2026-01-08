@@ -1,7 +1,7 @@
 package model;
 
 public class PrincessMaker_VO_Users {
-	private String userId;
+	protected String userId;
 	private String userPw;
 	private String userName;
 	

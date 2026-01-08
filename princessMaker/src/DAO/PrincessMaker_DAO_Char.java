@@ -18,7 +18,7 @@ public class PrincessMaker_DAO_Char extends PrincessMaker_DAO{
 		// 2. 연결
 		setConnection();
 		// 3. SQL 작성 - SELECT
-		String sql = "SELECT USER_ID, CHAR_ID, CHAR_NAME, AGE, STAMINA, IQ, STRESS, CONDITION, MONTH, MONEY, RECENT_DATE FROM CHARACTERS WHERE USER_ID = ?";
+		String sql = "SELECT USER_ID, CHAR_ID, CHAR_NAME, AGE, STAMINA, IQ, STRESS, CONDITION, MONTH, MONEY, RECENT_DATE FROM CHARACTERS WHERE USER_ID = ? ORDER BY CHAR_ID";
 		
 		// 실행 
 		try {
@@ -58,7 +58,7 @@ public class PrincessMaker_DAO_Char extends PrincessMaker_DAO{
 	
 	
 	// SELECT 캐릭터 선택 로드
-	public PrincessMaker_VO_Characters charLoad(int select) {
+	public PrincessMaker_VO_Characters charLoad(int id) {
 		PrincessMaker_VO_Characters result = null;
 		// 1. 드라이버 로드 -> 생성자에서 실행
 		// 2. 연결
@@ -71,7 +71,7 @@ public class PrincessMaker_DAO_Char extends PrincessMaker_DAO{
 			psmt = conn.prepareStatement(sql);
 			
 			// 실제 값 적용
-			psmt.setInt(1, select);
+			psmt.setInt(1, id);
 			
 			// 실행
 			rs = psmt.executeQuery();

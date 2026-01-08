@@ -38,9 +38,9 @@ public class PrincessMaker_View {
 	// 캐릭터 메뉴
 	public int showCharMenu() {
 		clearScreen();
-		System.out.println("===============================");
-		System.out.println("1. 캐릭터로드 / 2. 새로시작 / 3. 종료");
-		System.out.println("===============================");
+		System.out.println("=================================");
+		System.out.println("1. 캐릭터로드 / 2. 새로시작 / 3. 뒤로가기");
+		System.out.println("=================================");
 		
 		System.out.print(">> ");
 		return sc.nextInt();

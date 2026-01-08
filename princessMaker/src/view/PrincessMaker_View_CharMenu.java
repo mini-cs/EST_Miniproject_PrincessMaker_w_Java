@@ -11,6 +11,7 @@ public class PrincessMaker_View_CharMenu extends PrincessMaker_View {
 	Scanner sc = new Scanner(System.in);
 	
 	PrincessMaker_DAO_Char dao = new PrincessMaker_DAO_Char();
+	PrincessMaker_VO_Users user = new PrincessMaker_VO_Users();
 	
 	// 캐릭터 전체 로드
 	public void showCharLoad() {
@@ -24,7 +25,6 @@ public class PrincessMaker_View_CharMenu extends PrincessMaker_View {
 		
 		System.out.println("ID\t이름\t나이\t월\t저장일시");
 		System.out.println("----------------------------------------------------------------");
-		int i = 1;
 		for(PrincessMaker_VO_Characters vo : lists) {
 			System.out.printf("%d\t%d\t%s\t%s\t%s\n", vo.getChar_ID(), vo.getChar_NAME(), vo.getAge(), vo.getMonth(), vo.getRecent_DATE());
 		}
@@ -42,6 +42,8 @@ public class PrincessMaker_View_CharMenu extends PrincessMaker_View {
 		if(dao.charLoad(id) != null) {
 			System.out.println("캐릭터 로드 성공");
 			super.loadFlag = true;
+			PrincessMaker_VO_Characters vo = dao.charLoad(id);
+			return;
 		}else {
 			System.out.println("캐릭터 로드 실패");
 			super.loadFlag = false;
@@ -61,14 +63,14 @@ public class PrincessMaker_View_CharMenu extends PrincessMaker_View {
 		System.out.print("이름 : ");
 		String charName = sc.next();
 
+		String userId = user.getUserId();
 		
-		PrincessMaker_VO_Characters vo = new PrincessMaker_VO_Characters(userId, 0, userPw, 0, 0, 0, 0, userName, 0, 0, null)
-		boolean result = dao.charNew(vo);
+		PrincessMaker_VO_Characters vo = new PrincessMaker_VO_Characters(userId, charName);
+		
+		System.out.println("캐릭터 생성중");
+				
+		super.delay_2();
 		
 		super.clearScreen();
-		
-		System.out.println(result == true ? "캐릭터 생성 성공" : "캐릭터 생성 실패");
-		
-		super.delay_2();
 	}
 }
