@@ -25,7 +25,6 @@ public class PrincessMaker_Model_Schedule {
 			break; // 무도회
 		case 5:
 			isSuccess = startHarvestFestival(character);
-			
 			break; // 수확제
 		case 6:
 			isSuccess = startSick(character);
