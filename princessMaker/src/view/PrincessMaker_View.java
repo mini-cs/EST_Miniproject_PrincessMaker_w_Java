@@ -65,7 +65,7 @@ public class PrincessMaker_View {
 	
 	public void showGameMenu() {
 		PrincessMaker_Model_Schedule pms = new PrincessMaker_Model_Schedule();
-		pms.runSchedule(0, null)
+		pms.runSchedule(0, null);
 	}
 	
 	// 스케쥴 메뉴
