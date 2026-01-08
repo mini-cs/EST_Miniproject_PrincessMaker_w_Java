@@ -18,14 +18,9 @@ public class PrincessMaker_Model_StatManager {
 		return character.getMoney() >= 20;
 	}
 
-	
 	// 실행용 메서드 : 실제 수치 변경
 	// 1. 공부
 	public void performStudy(PrincessMaker_VO_Characters character) {
-		if (character.getMoney() < 20) {
-			System.out.println("자금이 부족하여 공부할 수 없습니다.");
-			return;
-		}
 
 		// 지능 증가량 계산(스트레스 패널티 적용)
 		int iqGain = getRandom(8, 12);
@@ -43,11 +38,7 @@ public class PrincessMaker_Model_StatManager {
 	
 	// 2. 알바하기
     public void performJob(PrincessMaker_VO_Characters character) {
-        if (character.getStamina() <= 10) {
-            System.out.println("체력이 부족하여 일을 할 수 없습니다.");
-            return;
-        }
-
+       
         int iqGain = getRandom(1, 2);
         if (character.getStress() >= 85) {
             iqGain /= 2;
@@ -63,11 +54,7 @@ public class PrincessMaker_Model_StatManager {
 
     // 3. 휴식하기
     public void performRest(PrincessMaker_VO_Characters character) {
-        if (character.getMoney() < 20) {
-            System.out.println("자금이 부족하여 휴식할 수 없습니다.");
-            return;
-        }
-
+      
         character.setStamina(character.getStamina() + getRandom(8, 12));
         character.setStress(character.getStress() - getRandom(10, 15));
         character.setMoney(character.getMoney() - 20);
