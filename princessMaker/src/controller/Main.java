@@ -64,10 +64,10 @@ public class Main {
 					int choice_Game = view.showScheduleMenu();
 					switch(choice_Game) {
 					
-				}
-			}	
+					}
+				}	
 
-
+			}
 		}
 	}
 	
