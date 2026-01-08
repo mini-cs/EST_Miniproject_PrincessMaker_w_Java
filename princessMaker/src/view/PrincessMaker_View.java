@@ -5,7 +5,7 @@ import java.util.Scanner;
 public class PrincessMaker_View {
 	protected Scanner sc = new Scanner(System.in);
 	
-	public boolean loginFlag = false, loadFlag = false;
+	public static boolean loginFlag = false, loadFlag = false;
 	
 	// 시작 메뉴 보여주기
 	public int showStartMenu() {

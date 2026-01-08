@@ -46,5 +46,4 @@ public class PrincessMaker_VO_Users {
 	public PrincessMaker_VO_Users() {
 		super();
 	}
-	
 }

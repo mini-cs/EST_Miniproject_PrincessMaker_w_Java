@@ -67,6 +67,7 @@ public class PrincessMaker_View_CharMenu extends PrincessMaker_View {
 		
 		PrincessMaker_VO_Characters vo = new PrincessMaker_VO_Characters(userId, charName);
 		
+		dao.charNew(vo);
 		
 		System.out.println("캐릭터 생성중");
 				
