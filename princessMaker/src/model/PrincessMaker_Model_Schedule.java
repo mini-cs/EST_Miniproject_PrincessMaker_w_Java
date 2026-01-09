@@ -34,7 +34,6 @@ public class PrincessMaker_Model_Schedule {
 			character = startSick(character);
 			break; // 아픔
 		default:
-			System.out.println("⚠️ 알 수 없는 스케줄입니다.");
 			return character;
 		}
 

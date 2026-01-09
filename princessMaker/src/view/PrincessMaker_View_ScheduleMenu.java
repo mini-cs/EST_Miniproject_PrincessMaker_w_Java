@@ -10,7 +10,7 @@ public class PrincessMaker_View_ScheduleMenu extends PrincessMaker_View{
         System.out.println(" 2. 알바 하기 (🔋 체력 소모 / 💰 골드 획득!!)");
         System.out.println(" 3. 휴식 하기  (💰 20G 소모 / 🔥 스트레스 감소↓)");
         System.out.println(" 4. 왕궁 무도회 (👗 드레스 100G / ✨ 스트레스 0!!!)");
-        System.out.println(" 0. 종료 후 메인으로");
+        System.out.println(" 0. 저장 및 종료");
         System.out.println("------------------------------------");
         System.out.print(">> 선택: ");
 
@@ -25,6 +25,8 @@ public class PrincessMaker_View_ScheduleMenu extends PrincessMaker_View{
 		System.out.println("=========");
 		System.out.println("1. 새로저장");
 		System.out.println("2. 덮어쓰기");
+		System.out.println("=========");
+		System.out.print(">> 선택: ");
 		return sc.nextInt();
 	}
 	
