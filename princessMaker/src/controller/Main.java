@@ -10,6 +10,7 @@ import model.PrincessMaker_VO_Characters;
 import view.PrincessMaker_View;
 import view.PrincessMaker_View_ScheduleMenu;
 import view.View_AsciiArt;
+import view.View_Status;
 
 public class Main {
 
@@ -23,6 +24,7 @@ public class Main {
 		PrincessMaker_Model_Schedule pmms = new PrincessMaker_Model_Schedule();
 		PrincessMaker_DAO_Char daoC = new PrincessMaker_DAO_Char();
 		View_AsciiArt viewA = new View_AsciiArt();
+		View_Status viewSt = new View_Status();
 	
 		
 		// 게임시작시 게임 시작 화면 출력
@@ -85,7 +87,7 @@ public class Main {
 			// 캐릭터 로드 성공 후
 			if (view.loginFlag == true && view.loadFlag == true && view.gameFlag == false) {
 				while (view.loadFlag == true && view.gameFlag == false) {
-
+					
 					// [ 자동이벤트 로직 ]
 					// 1. 즉시 가출 체크(스트레스 90이상)
 					if (pmms.isBadCondition(character)) {
@@ -119,6 +121,7 @@ public class Main {
 					}
 
 					System.out.println(character.toGameString());
+					viewSt.showStatus(character.getChar_NAME(), character.getAge(), character.getStamina(), character.getIq(), character.getStress(), character.getCondition(), character.getMonth(), character.getMoney());
 					int choice_Game = viewS.showScheduleMenu();
 					if (choice_Game == 1) {
 						// 1. 교육
@@ -140,7 +143,6 @@ public class Main {
 						} else if (choice_Save == 2) {
 							daoC.charUpdate(character);
 						}
-
 						// 프로그램 종료
 						view.showExit();
 					}
