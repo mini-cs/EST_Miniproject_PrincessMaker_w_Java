@@ -59,8 +59,6 @@ public class Main {
 				default:
 					// 4. 게임종료
 					view.showExit();
-					System.exit(0);
-					break;
 				}
 				System.out.println(view.loginFlag);
 			}
@@ -80,8 +78,6 @@ public class Main {
 					case 3:
 						// 3. 종료
 						view.showExit();
-						System.exit(0);
-						break;
 					}
 				}
 			}
@@ -145,11 +141,8 @@ public class Main {
 							daoC.charUpdate(character);
 						}
 
+						// 프로그램 종료
 						view.showExit();
-						// character = pmms.runSchedule(choice_Game, character);
-
-						// 프로그램 완전 종료
-						System.exit(0);
 					}
 
 					if (character.getMonth() >= 24) {

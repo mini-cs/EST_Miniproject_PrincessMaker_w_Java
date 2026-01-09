@@ -93,6 +93,8 @@ public class PrincessMaker_View {
 	public void showExit() {
 		clearScreen();
 		System.out.println("종료합니다.");
+		delay_2();
+		System.exit(0);
 	}
 	
 	
