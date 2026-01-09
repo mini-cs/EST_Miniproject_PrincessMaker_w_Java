@@ -46,7 +46,7 @@ public class PrinceesMaker_DAO_Ending extends PrincessMaker_DAO{
 		return result;
 	}
 	
-	// SELECT 캐릭터 선택 로드
+	// SELECT 엔딩 선택 로드
 	public PrincessMaker_VO_EndingList endLoad(int id) {
 		PrincessMaker_VO_EndingList result = null;
 		// 1. 드라이버 로드 -> 생성자에서 실행
