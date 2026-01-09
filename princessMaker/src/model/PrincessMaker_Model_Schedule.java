@@ -6,9 +6,9 @@ import view.View_Ending;
 
 public class PrincessMaker_Model_Schedule {
 	private PrincessMaker_Model_StatManager manager = new PrincessMaker_Model_StatManager();
+	PrincessMaker_View view;
 	
 	public PrincessMaker_VO_Characters runSchedule(int choice, PrincessMaker_VO_Characters character) {
-
 
 		// 실행 전 스트레스 체크 (이미 불량 상태라면 즉시 종료)
 		if (isBadCondition(character))
@@ -52,9 +52,11 @@ public class PrincessMaker_Model_Schedule {
 		if (manager.canStudy(character)) {
 			character = manager.performStudy(character);
 			System.out.println("📚 [교육] " + character.getChar_NAME() + "이(가) 공부를 통해 한층 더 똑똑해졌습니다!");
+			view.delay_2();
 			return character;
 		}
 		System.out.println("❌ " + character.getChar_NAME() + ": \"교육비가 부족한 것 같아요. 일하러 가볼까요?\"");
+		view.delay_2();
 		return character;
 	}
 
@@ -62,9 +64,11 @@ public class PrincessMaker_Model_Schedule {
 		if (manager.canJob(character)) {
 			character = manager.performJob(character);
 			System.out.println("💰 [알바] " + character.getChar_NAME() + "이(가) 열심히 일해서 돈을 벌었습니다!");
+			view.delay_2();
 			return character;
 		}
 		System.out.println("❌ " + character.getChar_NAME() + ": \"체력이 바닥나서 기운이 하나도 없어요. 좀 쉬어야겠어요..\"");
+		view.delay_2();
 		return character;
 	}
 
@@ -72,9 +76,11 @@ public class PrincessMaker_Model_Schedule {
 		if (manager.canRest(character)) {
 			character = manager.performRest(character);
 			System.out.println("🛌 [휴식] " + character.getChar_NAME() + "이(가) 푹 쉬고 스트레스를 풀었습니다!");
+			view.delay_2();
 			return character;
 		}
 		System.out.println("❌ [실패] 휴식을 취하기엔 지갑이 너무 가벼워요. 일하러 가볼까요?");
+		view.delay_2();
 		return character;
 	}
 
@@ -91,18 +97,21 @@ public class PrincessMaker_Model_Schedule {
 			System.out.println("🍱 아쉽게 우승은 못했지만 축제를 즐겁게 즐겼습니다.");
 		}
 		character.setMonth(character.getMonth() + 1);
+		view.delay_2();
 		return character;
 	}
 
 	private PrincessMaker_VO_Characters startBall(PrincessMaker_VO_Characters character) {
 		if (character.getMoney() < 100) {
 			System.out.println("👗 드레스 대여비가 없어 무도회에 가지 못했습니다.");
+			view.delay_2();
 			return character;
 		}
 		System.out.println("\n✨ [이벤트] 화려한 왕궁 무도회에 참석하여 스트레스를 날렸습니다!");
 		character.setMoney(character.getMoney() - 100);
 		character.setStress(0);
 		character.setMonth(character.getMonth() + 1);
+		view.delay_2();
 		return character;
 	}
 
@@ -112,7 +121,7 @@ public class PrincessMaker_Model_Schedule {
 		character.setMoney(character.getMoney() - 40);
 		character.setStress(character.getStress() - 15);
 		character.setMonth(character.getMonth() + 1);
-		
+		view.delay_2();
 		return character;
 	}
 
@@ -156,6 +165,7 @@ public class PrincessMaker_Model_Schedule {
 			System.out.println("🏡 [엔딩: 평범한 딸] 가족과 함께 평범하고 행복하게 살아갑니다.");
 		}
 		System.out.println("========================================\n");
+		ve.delay_2();
 	}
 	
 	

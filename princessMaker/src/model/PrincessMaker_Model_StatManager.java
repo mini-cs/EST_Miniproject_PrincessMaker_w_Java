@@ -2,9 +2,12 @@ package model;
 
 import java.util.Random;
 
+import view.PrincessMaker_View;
+
 public class PrincessMaker_Model_StatManager {
 	private Random rd = new Random();
-
+	PrincessMaker_View view = new PrincessMaker_View();
+	
 	// 체크용 메서드 : 실행 가능한지 확인
 	public boolean canStudy(PrincessMaker_VO_Characters character) {
 		return character.getMoney() >= 20;
@@ -91,6 +94,8 @@ public class PrincessMaker_Model_StatManager {
         if (character.getStamina() < 0) character.setStamina(0);
         if (character.getStress() < 0) character.setStress(0);
         if (character.getMoney() < 0) character.setMoney(0);
+        
+        view.delay_2();
         return character;
     }
 
