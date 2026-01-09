@@ -31,7 +31,6 @@ public class View_Ending extends PrincessMaker_View{
 	
 	// 엔딩 리스트 보여주기
 	public void showEndingList() {
-		PrincessMaker_VO_EndingList result = null;
 		clearScreen();
 		ArrayList<PrincessMaker_VO_EndingList> lists = dao.loadAll();
 
@@ -48,6 +47,16 @@ public class View_Ending extends PrincessMaker_View{
 		System.out.println("-----------------------------------------------------------------");
 		
 		showEndMenu();
+	}
+	
+	
+	// 엔딩 출력 및 엔딩 로그 저장
+	public void showEnding(int end_id, String user, int char_id) {
+		System.out.println(dao.endLoad(end_id));
+		
+		dao.insertEndLog(user, char_id);
+		
+		super.delay_2();
 	}
 	
 	// 엔딩 추가하기

@@ -1,6 +1,7 @@
 package view;
 
 import DAO.PrincessMaker_DAO_SignIn;
+import model.PrincessMaker_Model_Schedule;
 import model.PrincessMaker_VO_Users;
 
 // 로그인 View
@@ -30,6 +31,7 @@ public class PrincessMaker_View_SignIn extends PrincessMaker_View{
 			super.loginFlag = true;
 			super.delay_2();
 			moveToCharLoginUser();
+			moveToSCheduleLoginUser();
 		}else { 
 			System.out.println("로그인실패");
 			super.loginFlag = false;
@@ -37,10 +39,15 @@ public class PrincessMaker_View_SignIn extends PrincessMaker_View{
 		
 		super.delay_2();
 	}
-	
+
 	public void moveToCharLoginUser() {
 		PrincessMaker_View_CharMenu view = new PrincessMaker_View_CharMenu();
 		view.charLoginUser(loginUser);
+	}
+	
+	public void moveToSCheduleLoginUser() {
+		PrincessMaker_Model_Schedule pmms = new PrincessMaker_Model_Schedule();
+		pmms.scheduleLoginUser(loginUser);
 	}
 
 }

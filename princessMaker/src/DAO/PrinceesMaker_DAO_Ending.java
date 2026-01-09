@@ -78,6 +78,43 @@ public class PrinceesMaker_DAO_Ending extends PrincessMaker_DAO{
 	}
 	
 	
+	// INSERT 엔딩 클리어 기록 넣기
+	public boolean insertEndLog(String user, int id) {
+		boolean result = false;
+		
+		// 1. 드라이버 로드 -> 생성자에서 실행
+		// 2. 연결
+		setConnection();
+		
+		// 3. SQL 작성 - INSERT
+		String sql = "INSERT INTO END(USER_ID, ENDING_ID, END_NO) VALUES(?, ?, END_NO_SEQ)";
+		
+		// 4. 실행 후 처리
+		try {
+			// psmt 준비
+			psmt = conn.prepareStatement(sql);
+
+			// 실제 값 적용
+			psmt.setString(1, user);
+			psmt.setInt(2, id);
+			
+			// 실행
+			int resultSql = psmt.executeUpdate();
+			
+			if (resultSql > 0) {
+				result = true;
+			}
+		}catch(Exception e) {
+			e.printStackTrace();
+		}
+		
+		// 5. 해제
+		releaseResource();
+		
+		return result;
+	}
+	
+	
 	// INSERT 엔딩 넣기
 	public boolean insertEnding() {
 		boolean result = false;

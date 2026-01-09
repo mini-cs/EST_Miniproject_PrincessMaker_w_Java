@@ -3,6 +3,7 @@ package controller;
 import java.util.Scanner;
 
 import DAO.PrincessMaker_DAO;
+import DAO.PrincessMaker_DAO_Char;
 import model.PrincessMaker_Model_Schedule;
 import model.PrincessMaker_VO_Characters;
 import view.PrincessMaker_View;
@@ -14,9 +15,11 @@ public class Main {
 		Scanner sc = new Scanner(System.in);
 		
 		PrincessMaker_DAO dao = new PrincessMaker_DAO();
-		PrincessMaker_View view = new PrincessMaker_View_ScheduleMenu();
+		PrincessMaker_View view = new PrincessMaker_View();
+		PrincessMaker_View_ScheduleMenu viewS = new PrincessMaker_View_ScheduleMenu();
 		PrincessMaker_VO_Characters character = null;
 		PrincessMaker_Model_Schedule pmms = new PrincessMaker_Model_Schedule();
+		PrincessMaker_DAO_Char daoC = new PrincessMaker_DAO_Char();
 		
 		// 게임시작시 반복문 실행
 		while(true) {
@@ -71,7 +74,7 @@ public class Main {
 			if (view.loginFlag == true && view.loadFlag == true && view.gameFlag == false) {
 				while(view.loadFlag == true && view.gameFlag == false) {
 					System.out.println(character.toString());
-					int choice_Game = view.showScheduleMenu();
+					int choice_Game = viewS.showScheduleMenu();
 					if(choice_Game ==1) {
 						// 1. 교육
 						character = pmms.runSchedule(choice_Game, character);
@@ -83,7 +86,16 @@ public class Main {
 					    character = pmms.runSchedule(choice_Game, character);
 					} // 4. 무도회
 					else if (choice_Game == 4) { 
-					    character = pmms.runSchedule(choice_Game, character); 
+					    character = pmms.runSchedule(choice_Game, character); 	    
+					}else {
+						// 5. 저장 및 종료
+						int choice_Save = viewS.showSave();
+						if(choice_Save == 1) {
+							daoC.charNew(character);
+						}else if (choice_Save == 2) {
+							daoC.charUpdate(character);
+						}
+						view.showExit();
 					}
 					
 				}	

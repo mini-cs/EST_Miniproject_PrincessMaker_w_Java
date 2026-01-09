@@ -16,4 +16,17 @@ public class PrincessMaker_View_ScheduleMenu extends PrincessMaker_View{
 
         return sc.nextInt();
 	}
+	
+	
+	// 저장 및 종료
+	public int showSave() {
+		System.out.println("=========");
+		System.out.println("   저장   ");
+		System.out.println("=========");
+		System.out.println("1. 새로저장");
+		System.out.println("2. 덮어쓰기");
+		return sc.nextInt();
+	}
+	
+	
 }
