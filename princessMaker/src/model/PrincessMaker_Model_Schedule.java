@@ -37,11 +37,20 @@ public class PrincessMaker_Model_Schedule {
 			return character;
 		}
 
-		// 실행 후 즉시 불량 엔딩 조건 체크 (90점 이상)
-		if (isBadCondition(character)) {
-			showEnding(character); // 엔딩 화면 출력
-			return character;
-		}
+		 if (character.getStress() >= 90) {
+		        character.setCondition("불량");
+		        showEnding(character);
+		        return character;
+		    }
+
+		    if (character.getStress() >= 80) {
+		        character = startSick(character);
+		    }
+//		// 실행 후 즉시 불량 엔딩 조건 체크 (90점 이상)
+//		if (isBadCondition(character)) {
+//			showEnding(character); // 엔딩 화면 출력
+//			return character;
+//		}
 
 		return character;
 	}
@@ -108,9 +117,9 @@ public class PrincessMaker_Model_Schedule {
 
 	public PrincessMaker_VO_Characters startSick(PrincessMaker_VO_Characters character) {
 		System.out.println("\n🤒 [이벤트] 과로로 쓰러졌습니다! 병원에서 한 달간 치료받습니다.");
-		character.setStamina(character.getStamina() +3);
+		character.setStamina(character.getStamina() +10);
 		character.setMoney(character.getMoney() - 40);
-		character.setStress(character.getStress() - 15);
+		character.setStress(character.getStress() - 25);
 		character.setMonth(character.getMonth() + 1);
 		
 		return character;
@@ -119,7 +128,8 @@ public class PrincessMaker_Model_Schedule {
 	// --- [엔딩 판독 로직] ---
 
 	public boolean isBadCondition(PrincessMaker_VO_Characters character) {
-		return character.getStress() >= 90 || "불량".equals(character.getCondition());
+		return character.getStress() >= 90 ;
+//				|| "불량".equals(character.getCondition());
 	}
 
 	private static String loginUser;

@@ -97,4 +97,10 @@ public class PrincessMaker_Model_StatManager {
     private int getRandom(int min, int max) {
         return rd.nextInt((max - min) + 1) + min;
     }
+    public void clampStats(PrincessMaker_VO_Characters c) {
+        c.setStress(Math.max(0, Math.min(100, c.getStress())));
+        c.setStamina(Math.max(0, Math.min(100, c.getStamina())));
+        c.setIq(Math.max(0, Math.min(100, c.getIq())));
+    }
+
 }
