@@ -86,7 +86,14 @@ public class Main {
 					    character = pmms.runSchedule(choice_Game, character);
 					} // 4. 무도회
 					else if (choice_Game == 4) { 
-					    character = pmms.runSchedule(choice_Game, character); 	    
+					    character = pmms.runSchedule(choice_Game, character); 	
+					}
+					else if (choice_Game == 0) {
+						System.out.println(">>> 로그아웃합니다. 메인 화면으로 이동합니다...");
+						// 모든 Flag 꺼서 로그인 전으로 돌아감
+						view.loadFlag = false;
+						view.loginFlag = false;
+						break;
 					}else {
 						// 5. 저장 및 종료
 						int choice_Save = viewS.showSave();
@@ -96,10 +103,9 @@ public class Main {
 							daoC.charUpdate(character);
 						}
 						view.showExit();
-					}
-					
+					    character = pmms.runSchedule(choice_Game, character); 
+					} 
 				}	
-
 			}
 		}
 	}
