@@ -74,7 +74,17 @@ public class Main {
 					if(choice_Game ==1) {
 						// 1. 교육
 						pmms.runSchedule(choice_Game, character);
+					} // 2. 알바
+					else if (choice_Game == 2) { 
+					    character = pmms.runSchedule(choice_Game, character);
+					} // 3. 휴식
+					else if (choice_Game == 3) { 
+					    character = pmms.runSchedule(choice_Game, character);
+					} // 4. 무도회
+					else if (choice_Game == 4) { 
+					    character = pmms.runSchedule(choice_Game, character);
 					}
+					
 				}	
 
 			}
