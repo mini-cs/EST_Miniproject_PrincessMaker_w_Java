@@ -84,10 +84,21 @@ public class Main {
 					} // 4. 무도회
 					else if (choice_Game == 4) { 
 					    character = pmms.runSchedule(choice_Game, character); 
+					} // 0. 메인(로그인/회원가입)으로 돌아가기
+					else if (choice_Game == 0) {
+						System.out.println(">>> 로그아웃합니다. 메인 화면으로 이동합니다...");
+						
+						// 모든 Flag 꺼서 로그인 전으로 돌아감
+						view.loadFlag = false;
+						view.loginFlag = false;
+						
+						break;
 					}
-					
+					// 잘못된 입력 처리
+					else {
+						System.out.println(">>> 잘못된 번호입니다. 다시 선택해 주세요.");
+					}
 				}	
-
 			}
 		}
 	}
