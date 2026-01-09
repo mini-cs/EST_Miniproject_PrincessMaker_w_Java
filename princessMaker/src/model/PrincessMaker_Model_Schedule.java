@@ -152,28 +152,59 @@ public class PrincessMaker_Model_Schedule {
 		int iq = character.getIq();
 		int stamina = character.getStamina();
 		int stress = character.getStress();
-
+		int money = character.getMoney()
+;
+//		if (stress >= 90) {
+//			System.out.println("💀 [엔딩: 불량배] 너무 심한 스트레스로 인해 가출하였습니다...");
+//			ve.showEnding(1, loginUser, character.getChar_ID());
+//		} else if (iq >= 90 && stress <= 50) {
+//			System.out.println("🎓 [엔딩: 학자] 나라를 대표하는 지식인이 되었습니다!");
+//			ve.showEnding(4, loginUser, character.getChar_ID());
+//		} else if (iq >= 80 && stamina >= 60) {
+//			System.out.println("🩺 [엔딩: 의사] 많은 이들의 생명을 구하는 의사가 되었습니다.");
+//			ve.showEnding(5, PrincessMaker_View.loginUser, character.getChar_ID());
+//		} else if (iq >= 70 && stress <= 50) {
+//			System.out.println("👩‍🏫 [엔딩: 교사] 훌륭한 제자들을 양성하는 선생님이 되었습니다.");
+//			ve.showEnding(3, loginUser, character.getChar_ID());
+//		} else if (stamina >= 70 && iq <= 60) {
+//			System.out.println("🧹 [엔딩: 하녀] 왕궁의 살림을 책임지는 하녀장이 되었습니다.");
+//			ve.showEnding(2, loginUser, character.getChar_ID());
+//		} else if (stamina >= 50 && iq >= 50) {
+//			System.out.println("💼 [엔딩: 일반 직장인] 성실한 사회인으로 자리 잡았습니다.");
+//			ve.showEnding(6, loginUser, character.getChar_ID());
+//		} else {
+//			System.out.println("🏡 [엔딩: 평범한 딸] 가족과 함께 평범하고 행복하게 살아갑니다.");
+//		}
+		
+		
 		if (stress >= 90) {
-			System.out.println("💀 [엔딩: 불량배] 너무 심한 스트레스로 인해 가출하였습니다...");
-			ve.showEnding(1, loginUser, character.getChar_ID());
-		} else if (iq >= 90 && stress <= 50) {
-			System.out.println("🎓 [엔딩: 학자] 나라를 대표하는 지식인이 되었습니다!");
-			ve.showEnding(4, loginUser, character.getChar_ID());
-		} else if (iq >= 80 && stamina >= 60) {
-			System.out.println("🩺 [엔딩: 의사] 많은 이들의 생명을 구하는 의사가 되었습니다.");
-			ve.showEnding(5, PrincessMaker_View.loginUser, character.getChar_ID());
-		} else if (iq >= 70 && stress <= 50) {
-			System.out.println("👩‍🏫 [엔딩: 교사] 훌륭한 제자들을 양성하는 선생님이 되었습니다.");
-			ve.showEnding(3, loginUser, character.getChar_ID());
-		} else if (stamina >= 70 && iq <= 60) {
-			System.out.println("🧹 [엔딩: 하녀] 왕궁의 살림을 책임지는 하녀장이 되었습니다.");
-			ve.showEnding(2, loginUser, character.getChar_ID());
-		} else if (stamina >= 50 && iq >= 50) {
-			System.out.println("💼 [엔딩: 일반 직장인] 성실한 사회인으로 자리 잡았습니다.");
-			ve.showEnding(6, loginUser, character.getChar_ID());
+		    System.out.println("💀 [엔딩: 불량배] 너무 심한 스트레스로 인해 가출하였습니다...");
+		    ve.showEnding(1, loginUser, character.getChar_ID());
+
+		} else if (iq >= 90 && stress <= 40 && money >= 100) {
+		    System.out.println("🎓 [엔딩: 학자] 나라를 대표하는 지식인이 되었습니다!");
+		    ve.showEnding(4, loginUser, character.getChar_ID());
+
+		} else if (iq >= 85 && stamina >= 65 && money >= 150) {
+		    System.out.println("🩺 [엔딩: 의사] 많은 이들의 생명을 구하는 의사가 되었습니다.");
+		    ve.showEnding(5, PrincessMaker_View.loginUser, character.getChar_ID());
+
+		} else if (iq >= 75 && stress <= 50 && money >= 80) {
+		    System.out.println("👩‍🏫 [엔딩: 교사] 훌륭한 제자들을 양성하는 선생님이 되었습니다.");
+		    ve.showEnding(3, loginUser, character.getChar_ID());
+
+		} else if (stamina >= 75 && iq <= 55 && money < 80) {
+		    System.out.println("🧹 [엔딩: 하녀] 왕궁의 살림을 책임지는 하녀장이 되었습니다.");
+		    ve.showEnding(2, loginUser, character.getChar_ID());
+
+		} else if (stamina >= 55 && iq >= 50 && money >= 50) {
+		    System.out.println("💼 [엔딩: 일반 직장인] 성실한 사회인으로 자리 잡았습니다.");
+		    ve.showEnding(6, loginUser, character.getChar_ID());
+
 		} else {
-			System.out.println("🏡 [엔딩: 평범한 딸] 가족과 함께 평범하고 행복하게 살아갑니다.");
+		    System.out.println("🏡 [엔딩: 평범한 딸] 가족과 함께 평범하고 행복하게 살아갑니다.");
 		}
+
 		System.out.println("========================================\n");
 		ve.delay_2();
 	}

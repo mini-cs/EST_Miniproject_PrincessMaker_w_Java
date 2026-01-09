@@ -1,6 +1,7 @@
 package controller;
 
 import java.io.IOException;
+import java.util.Random;
 import java.util.Scanner;
 
 import DAO.PrincessMaker_DAO;
@@ -123,10 +124,41 @@ public class Main {
 //					}
 
 //					System.out.println(character.toGameString());
+
+			
 			// 현재 스테이터스 창 출력
 			viewSt.showStatus(character.getChar_NAME(), character.getAge(), character.getStamina(), character.getIq(),
 					character.getStress(), character.getCondition(), character.getMonth(), character.getMoney());
 			int choice_Game = viewS.showScheduleMenu();
+			
+			// 일정 실행
+			character = pmms.runSchedule(choice_Game, character);
+
+			// ===============================
+			// [자동 이벤트 판정 로직]
+			// ===============================
+
+			// 불량 엔딩
+			if (character.getStress() >= 90) {
+			    System.out.println("\n😱 [비상] 스트레스를 견디지 못하고 가출했습니다!");
+			    pmms.showEnding(character);
+			    break;
+			}
+
+			// 병원 이벤트 (80~89, 랜덤)
+			if (character.getStress() >= 80 && character.getStress() < 90) {
+			    Random rd = new Random();
+			    int chance = rd.nextInt(100);
+
+			    if (chance < 30) { // 30% 확률
+			        character = pmms.startSick(character);
+			        System.out.println("🏥 병원에 실려 갔습니다...");
+			        continue; // 병원 가면 그 달 종료
+			    } else {
+			        System.out.println("😵 몸이 안 좋았지만 억지로 버텼습니다...");
+			    }
+			}
+			
 			if (choice_Game == 1) {
 				// 1. 교육
 				character = pmms.runSchedule(choice_Game, character);
