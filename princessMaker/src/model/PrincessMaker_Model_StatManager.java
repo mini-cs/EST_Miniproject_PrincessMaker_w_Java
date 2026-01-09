@@ -15,8 +15,10 @@ public class PrincessMaker_Model_StatManager {
 	}
 
 	public boolean canRest(PrincessMaker_VO_Characters character) {
-		return character.getMoney() >= 20;
+		return true;
+		
 	}
+	// character.getMoney() >= 20;
 
 	// 실행용 메서드 : 실제 수치 변경
 	// 1. 공부
