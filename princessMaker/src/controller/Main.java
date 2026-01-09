@@ -96,8 +96,12 @@ public class Main {
 						}else if (choice_Save == 2) {
 							daoC.charUpdate(character);
 						}
+
 						view.showExit();
-					    character = pmms.runSchedule(choice_Game, character); 
+					    //character = pmms.runSchedule(choice_Game, character); 
+						
+						// 프로그램 완전 종료
+						System.exit(0);
 					}	
 					
 				}	
