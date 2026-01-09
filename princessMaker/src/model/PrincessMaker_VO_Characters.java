@@ -91,6 +91,12 @@ public class PrincessMaker_VO_Characters extends PrincessMaker_VO_Users {
 				+ condition + ", month=" + month + ", money=" + money + ", recent_DATE=" + recent_DATE + "]";
 	}
 	
+	public String toGameString() {
+		return "PrincessMaker_VO_Characters [이름 = " + char_NAME
+				+ ", age=" + age + ", 체력 = " + stamina + ", 지능 = " + iq + ", 스트레스 = " + stress + ", 상태 = "
+				+ condition + ", " + month%12 + " 월, 자금 =" + money + "]";
+	}
+	
 	// 기본생성자
 	public PrincessMaker_VO_Characters(String user_ID, int char_ID,
 			String char_NAME, int age, int stamina, int iq, int stress, String condition, int month, int money,

@@ -73,7 +73,7 @@ public class Main {
 			// 캐릭터 로드 성공 후
 			if (view.loginFlag == true && view.loadFlag == true && view.gameFlag == false) {
 				while(view.loadFlag == true && view.gameFlag == false) {
-					System.out.println(character.toString());
+					System.out.println(character.toGameString());
 					int choice_Game = viewS.showScheduleMenu();
 					if(choice_Game ==1) {
 						// 1. 교육
