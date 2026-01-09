@@ -124,7 +124,8 @@ public class Main {
 						continue; // 병원 갔다 왔으니 이번 달 메뉴 출력은 건너뛰고 다음 달로!
 					}
 
-					System.out.println(character.toGameString());
+//					System.out.println(character.toGameString());
+					// 현재 스테이터스 창 출력
 					viewSt.showStatus(character.getChar_NAME(), character.getAge(), character.getStamina(), character.getIq(), character.getStress(), character.getCondition(), character.getMonth(), character.getMoney());
 					int choice_Game = viewS.showScheduleMenu();
 					if (choice_Game == 1) {

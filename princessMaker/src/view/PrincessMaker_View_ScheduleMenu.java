@@ -2,7 +2,7 @@ package view;
 
 public class PrincessMaker_View_ScheduleMenu extends PrincessMaker_View{
 	public int showScheduleMenu() {
-		super.clearScreen();
+//		super.clearScreen();
 		
 		System.out.println("\n[ 🗓️ 이번 달 일정을 선택해 주세요 ]");
         System.out.println("------------------------------------");
