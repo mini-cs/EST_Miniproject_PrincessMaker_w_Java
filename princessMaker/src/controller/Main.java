@@ -23,6 +23,7 @@ public class Main {
 		PrincessMaker_Model_Schedule pmms = new PrincessMaker_Model_Schedule();
 		PrincessMaker_DAO_Char daoC = new PrincessMaker_DAO_Char();
 		View_AsciiArt viewA = new View_AsciiArt();
+	
 		
 		// 게임시작시 게임 시작 화면 출력
 		while(true) {
