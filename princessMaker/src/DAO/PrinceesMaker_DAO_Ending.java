@@ -1,9 +1,12 @@
 package DAO;
 
 import java.sql.SQLException;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+import model.PrincessMaker_VO_Characters;
+import model.PrincessMaker_VO_Ending;
 import model.PrincessMaker_VO_EndingList;
 
 public class PrinceesMaker_DAO_Ending extends PrincessMaker_DAO{
@@ -36,6 +39,37 @@ public class PrinceesMaker_DAO_Ending extends PrincessMaker_DAO{
 		}catch(SQLException e) {
 			e.printStackTrace();
 			result = null;
+		}
+		
+		// 5. 해제
+		releaseResource();
+		return result;
+	}
+	
+	// SELECT 캐릭터 선택 로드
+	public PrincessMaker_VO_EndingList endLoad(int id) {
+		PrincessMaker_VO_EndingList result = null;
+		// 1. 드라이버 로드 -> 생성자에서 실행
+		// 2. 연결
+		setConnection();
+		// 3. SQL 작성 - SELECT
+		String sql = "SELECT END_ASCIIART FROM END WHERE ENDING_ID = ?";
+		
+		// 4. 실행 후 처리
+		try {
+			psmt = conn.prepareStatement(sql);
+			
+			// 실제 값 적용
+			psmt.setInt(1, id);
+			
+			// 실행
+			rs = psmt.executeQuery();
+			while(rs.next()) {
+				String asciiArt = rs.getString("END_ASCIIART");
+				result = new PrincessMaker_VO_EndingList(asciiArt);
+			}
+		}catch(SQLException e) {
+			e.printStackTrace();
 		}
 		
 		// 5. 해제
