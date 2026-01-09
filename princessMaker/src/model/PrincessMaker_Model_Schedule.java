@@ -2,11 +2,13 @@ package model;
 
 import DAO.PrincessMaker_DAO_Char;
 import view.PrincessMaker_View;
+import view.View_AsciiArt;
 import view.View_Ending;
 
 public class PrincessMaker_Model_Schedule {
 	private PrincessMaker_Model_StatManager manager = new PrincessMaker_Model_StatManager();
 	PrincessMaker_View view = new PrincessMaker_View();
+	View_AsciiArt viewA = new View_AsciiArt();
 	
 	public PrincessMaker_VO_Characters runSchedule(int choice, PrincessMaker_VO_Characters character) {
 
@@ -16,15 +18,19 @@ public class PrincessMaker_Model_Schedule {
 
 		switch (choice) {
 		case 1:
+			viewA.studyDisplay();
 			character = startStudy(character);
 			break;
 		case 2:
+			viewA.sideJobDisplay();
 			character = startJob(character);
 			break;
 		case 3:
+			viewA.restDisplay();
 			character = startRest(character);
 			break;
 		case 4:
+			viewA.partyDisplay();
 			character = startBall(character);
 			break; // 무도회
 		case 5:
