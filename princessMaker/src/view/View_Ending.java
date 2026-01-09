@@ -46,6 +46,8 @@ public class View_Ending extends PrincessMaker_View{
 			System.out.printf("%s\t%s\t\n", vo.getEnd_NAME(), vo.getEnd_ACSIIART());
 		}
 		System.out.println("-----------------------------------------------------------------");
+		
+		showEndMenu();
 	}
 	
 	// 엔딩 추가하기
