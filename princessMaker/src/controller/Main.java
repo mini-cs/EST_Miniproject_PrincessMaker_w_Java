@@ -15,7 +15,8 @@ public class Main {
 		PrincessMaker_DAO dao = new PrincessMaker_DAO();
 		PrincessMaker_View view = new PrincessMaker_View();
 		PrincessMaker_VO_Characters character = null;
-	
+		PrincessMaker_Model_Schedule pmms = new PrincessMaker_Model_Schedule();
+		
 		// 게임시작시 반복문 실행
 		while(true) {
 			// 게임시작 직후
@@ -64,7 +65,6 @@ public class Main {
 				}
 			}
 
-			PrincessMaker_Model_Schedule pmms = new PrincessMaker_Model_Schedule();
 			
 			// 캐릭터 로드 성공 후
 			if (view.loginFlag == true && view.loadFlag == true && view.gameFlag == false) {
