@@ -60,7 +60,7 @@ public class PrincessMaker_Model_Schedule {
 
 	private PrincessMaker_VO_Characters startJob(PrincessMaker_VO_Characters character) {
 		if (manager.canJob(character)) {
-			manager.performJob(character);
+			character = manager.performJob(character);
 			System.out.println("💰 [알바] " + character.getChar_NAME() + "이(가) 열심히 일해서 돈을 벌었습니다!");
 			return character;
 		}
@@ -70,7 +70,7 @@ public class PrincessMaker_Model_Schedule {
 
 	private PrincessMaker_VO_Characters startRest(PrincessMaker_VO_Characters character) {
 		if (manager.canRest(character)) {
-			manager.performRest(character);
+			character = manager.performRest(character);
 			System.out.println("🛌 [휴식] " + character.getChar_NAME() + "이(가) 푹 쉬고 스트레스를 풀었습니다!");
 			return character;
 		}
@@ -108,9 +108,9 @@ public class PrincessMaker_Model_Schedule {
 
 	public PrincessMaker_VO_Characters startSick(PrincessMaker_VO_Characters character) {
 		System.out.println("\n🤒 [이벤트] 과로로 쓰러졌습니다! 병원에서 한 달간 치료받습니다.");
-		character.setStamina(character.getStamina() +5);
-		character.setMoney(character.getMoney() - 20);
-		character.setStress(character.getStress() - 25);
+		character.setStamina(character.getStamina() +3);
+		character.setMoney(character.getMoney() - 40);
+		character.setStress(character.getStress() - 15);
 		character.setMonth(character.getMonth() + 1);
 		
 		return character;
@@ -162,5 +162,10 @@ public class PrincessMaker_Model_Schedule {
 	// 로그인 아이디 가져오기
 	public void scheduleLoginUser(PrincessMaker_VO_Users user) {
 		loginUser = user.getUserId();
+	}
+
+	public PrincessMaker_VO_Characters addMonth(PrincessMaker_VO_Characters character) {
+		
+		return manager.applyCommonPenalty(character);
 	}
 }

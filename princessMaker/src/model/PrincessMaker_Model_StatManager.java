@@ -40,7 +40,7 @@ public class PrincessMaker_Model_StatManager {
     }
 	
 	// 2. 알바하기
-    public void performJob(PrincessMaker_VO_Characters character) {
+    public PrincessMaker_VO_Characters performJob(PrincessMaker_VO_Characters character) {
        
         int iqGain = getRandom(1, 2);
         if (character.getStress() >= 85) {
@@ -52,16 +52,16 @@ public class PrincessMaker_Model_StatManager {
         character.setStress(character.getStress() + getRandom(5, 10));
         character.setMoney(character.getMoney() + getRandom(40, 60));
 
-        character = applyCommonPenalty(character);
+        return applyCommonPenalty(character);
     }
 
     // 3. 휴식하기
-    public void performRest(PrincessMaker_VO_Characters character) {
+    public PrincessMaker_VO_Characters performRest(PrincessMaker_VO_Characters character) {
       
         character.setStamina(character.getStamina() + getRandom(8, 12));
         character.setStress(character.getStress() - getRandom(10, 15));
 
-        character = applyCommonPenalty(character);
+        return applyCommonPenalty(character);
     }
 
     // 공통 패널티 및 수치 보정
