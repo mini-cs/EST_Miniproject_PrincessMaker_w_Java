@@ -27,6 +27,7 @@ public class PrincessMaker_View_SignIn extends PrincessMaker_View{
 		super.clearScreen();
 		
 		if(loginUser != null) {
+			System.out.println("로그인 성공");
 			System.out.println(loginUser.toString());
 			super.loginFlag = true;
 			super.delay_2();
