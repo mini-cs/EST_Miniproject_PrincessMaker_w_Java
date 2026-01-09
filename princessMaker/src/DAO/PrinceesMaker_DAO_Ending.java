@@ -98,6 +98,7 @@ public class PrinceesMaker_DAO_Ending extends PrincessMaker_DAO{
 			System.out.print("엔딩 이름 >> ");
 			String name = sc.next();
 			System.out.println("아스키아트");
+			System.out.println("=======");
 			String acsiiARt = sc.next();
 			
 			// 실제 값 적용

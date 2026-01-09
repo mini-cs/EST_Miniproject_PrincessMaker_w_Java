@@ -25,6 +25,9 @@ public class PrincessMaker_View_SignUp extends PrincessMaker_View {
 		boolean result = dao.insert_signUp(user);
 		
 		super.clearScreen();
+		System.out.println("회원가입 진행중");
+		super.delay_2();
+		super.clearScreen();
 		
 		System.out.println(result == true ? "회원가입 성공" : "회원가입 실패");
 		

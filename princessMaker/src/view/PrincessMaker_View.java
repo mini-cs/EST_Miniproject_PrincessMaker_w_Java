@@ -83,9 +83,9 @@ public class PrincessMaker_View {
 	
 	
 	// 엔딩 선택시
-	public PrincessMaker_VO_EndingList showEndingList() {
+	public void showEndingList() {
 		View_Ending ve = new View_Ending();
-		return ve.showEndingList();
+		ve.showEndMenu();
 	}
 	
 	
