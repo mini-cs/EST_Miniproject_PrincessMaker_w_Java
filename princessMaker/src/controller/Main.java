@@ -1,5 +1,6 @@
 package controller;
 
+import java.io.IOException;
 import java.util.Scanner;
 
 import DAO.PrincessMaker_DAO;
@@ -8,6 +9,7 @@ import model.PrincessMaker_Model_Schedule;
 import model.PrincessMaker_VO_Characters;
 import view.PrincessMaker_View;
 import view.PrincessMaker_View_ScheduleMenu;
+import view.View_AsciiArt;
 
 public class Main {
 
@@ -20,8 +22,22 @@ public class Main {
 		PrincessMaker_VO_Characters character = null;
 		PrincessMaker_Model_Schedule pmms = new PrincessMaker_Model_Schedule();
 		PrincessMaker_DAO_Char daoC = new PrincessMaker_DAO_Char();
+		View_AsciiArt viewA = new View_AsciiArt();
 		
-		// 게임시작시 반복문 실행
+		// 게임시작시 게임 시작 화면 출력
+		while(true) {
+			viewA.startGameDisplay();
+			
+			try {
+				System.in.read();
+			}catch (IOException e) {
+				e.printStackTrace();
+			}
+			break;
+		}
+		
+		
+		// 게임 시작후 반복문 실행
 		while(true) {
 			// 게임시작 직후
 			if(view.loginFlag == false && view.loadFlag == false)	{
