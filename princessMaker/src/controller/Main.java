@@ -104,7 +104,7 @@ public class Main {
 						System.exit(0);
 					}	
 					
-					if(character.getMoney()>=24) {
+					if(character.getMonth()>=24) {
 						System.out.println("\n[알림] 어느덧 19살이 되어 육성기간이 모두 종료되었습니다!");
 						pmms.showEnding(character); // 엔딩 판독 및 출력
 			            
