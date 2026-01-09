@@ -87,7 +87,7 @@ public class PrinceesMaker_DAO_Ending extends PrincessMaker_DAO{
 		setConnection();
 		
 		// 3. SQL 작성 - INSERT
-		String sql = "INSERT INTO ENDINGLIST(ENDING_ID, END_NAME, END_ASCIIART) VALUES(ENDING_ID_SEQ, ?, ?)";
+		String sql = "INSERT INTO END(ENDING_ID, END_NAME, END_ASCIIART) VALUES(ENDING_ID_SEQ, ?, ?)";
 		
 		// 4. 실행 후 처리
 		try {
