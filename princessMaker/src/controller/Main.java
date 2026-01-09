@@ -13,20 +13,20 @@ public class Main {
 
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);
-		
+
 		PrincessMaker_DAO dao = new PrincessMaker_DAO();
 		PrincessMaker_View view = new PrincessMaker_View();
 		PrincessMaker_View_ScheduleMenu viewS = new PrincessMaker_View_ScheduleMenu();
 		PrincessMaker_VO_Characters character = null;
 		PrincessMaker_Model_Schedule pmms = new PrincessMaker_Model_Schedule();
 		PrincessMaker_DAO_Char daoC = new PrincessMaker_DAO_Char();
-		
+
 		// 게임시작시 반복문 실행
-		while(true) {
+		while (true) {
 			// 게임시작 직후
-			if(view.loginFlag == false && view.loadFlag == false)	{
+			if (view.loginFlag == false && view.loadFlag == false) {
 				int choice_Start = view.showStartMenu();
-				switch(choice_Start) {
+				switch (choice_Start) {
 				case 1:
 					// 1. 회원가입
 					view.showSignUp();
@@ -48,10 +48,10 @@ public class Main {
 				System.out.println(view.loginFlag);
 			}
 			// 로그인 성공 후
-			if(view.loginFlag == true && view.loadFlag == false)	{
-				while(view.loginFlag == true && view.loadFlag == false) {
+			if (view.loginFlag == true && view.loadFlag == false) {
+				while (view.loginFlag == true && view.loadFlag == false) {
 					int choice_Char = view.showCharMenu();
-					switch(choice_Char) {
+					switch (choice_Char) {
 					case 1:
 						// 1. 캐릭터 로드
 						character = view.showCharLoad();
@@ -64,58 +64,89 @@ public class Main {
 						// 3. 종료
 						view.showExit();
 						System.exit(0);
-						break;			
-					}	
+						break;
+					}
 				}
 			}
 
-			
 			// 캐릭터 로드 성공 후
 			if (view.loginFlag == true && view.loadFlag == true && view.gameFlag == false) {
-				while(view.loadFlag == true && view.gameFlag == false) {
+				while (view.loadFlag == true && view.gameFlag == false) {
+
+					// [ 자동이벤트 로직 ]
+					// 1. 즉시 가출 체크(스트레스 90이상)
+					if (pmms.isBadCondition(character)) {
+						System.out.println("\n😱 [비상] " + character.getChar_NAME() + "이(가) 가출했습니다!");
+						pmms.showEnding(character);
+						view.loadFlag = false;
+						view.gameFlag = true;
+
+						break;
+					}
+
+					// 2. 자동 병원 체크 (스트레스 80 ~ 89)
+					// 90점 미만일 때만 병원이 구해줍니다.
+					if (character.getStress() >= 80) {
+						character = pmms.startSick(character); // 병원 이벤트 (비용 50G, 한 달 소모)
+						
+						// 늘어난 Month를 바탕으로 나이 계산
+						if (character.getMonth() != 0 && character.getMonth() % 12 == 0) {
+							character.setAge(character.getAge() + 1);
+						}
+
+						// 병원 치료 중에도 시간이 흐르므로 24개월 체크
+						if (character.getMonth() >= 24) {
+					        System.out.println("\n[알림] 병원에서 퇴원하자마자 19살 엔딩 시점이 되었습니다!");
+					        pmms.showEnding(character);
+					        view.loadFlag = false; view.gameFlag = true;
+					        break; 
+					    }
+
+						continue; // 병원 갔다 왔으니 이번 달 메뉴 출력은 건너뛰고 다음 달로!
+					}
+
 					System.out.println(character.toGameString());
 					int choice_Game = viewS.showScheduleMenu();
-					if(choice_Game ==1) {
+					if (choice_Game == 1) {
 						// 1. 교육
 						character = pmms.runSchedule(choice_Game, character);
 					} // 2. 알바
-					else if (choice_Game == 2) { 
-					    character = pmms.runSchedule(choice_Game, character);
+					else if (choice_Game == 2) {
+						character = pmms.runSchedule(choice_Game, character);
 					} // 3. 휴식
-					else if (choice_Game == 3) { 
-					    character = pmms.runSchedule(choice_Game, character);
+					else if (choice_Game == 3) {
+						character = pmms.runSchedule(choice_Game, character);
 					} // 4. 무도회
-					else if (choice_Game == 4) { 
-					    character = pmms.runSchedule(choice_Game, character); 	
-					}
-					else if (choice_Game == 0) {
+					else if (choice_Game == 4) {
+						character = pmms.runSchedule(choice_Game, character);
+					} else if (choice_Game == 0) {
 						// 0. 저장 및 종료
 						int choice_Save = viewS.showSave();
-						if(choice_Save == 1) {
+						if (choice_Save == 1) {
 							daoC.charNew(character);
-						}else if (choice_Save == 2) {
+						} else if (choice_Save == 2) {
 							daoC.charUpdate(character);
 						}
 
 						view.showExit();
-					    //character = pmms.runSchedule(choice_Game, character); 
-						
+						// character = pmms.runSchedule(choice_Game, character);
+
 						// 프로그램 완전 종료
 						System.exit(0);
-					}	
-					
-					if(character.getMonth()>=24) {
+					}
+
+					if (character.getMonth() >= 24) {
 						System.out.println("\n[알림] 어느덧 19살이 되어 육성기간이 모두 종료되었습니다!");
 						pmms.showEnding(character); // 엔딩 판독 및 출력
-			            
-			            // 루프를 종료시키기 위한 설정
-			            view.loadFlag = false; 
-			            view.gameFlag = true; 
-			            break;
+
+						// 루프를 종료시키기 위한 설정
+						view.loadFlag = false;
+						view.gameFlag = true;
+						break;
 					}
-				}	
+				}
 			}
 		}
 	}
-	
+
 }

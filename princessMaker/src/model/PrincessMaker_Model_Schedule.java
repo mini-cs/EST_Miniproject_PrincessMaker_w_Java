@@ -106,18 +106,19 @@ public class PrincessMaker_Model_Schedule {
 		return character;
 	}
 
-	private PrincessMaker_VO_Characters startSick(PrincessMaker_VO_Characters character) {
+	public PrincessMaker_VO_Characters startSick(PrincessMaker_VO_Characters character) {
 		System.out.println("\n🤒 [이벤트] 과로로 쓰러졌습니다! 병원에서 한 달간 치료받습니다.");
-		character.setStamina(character.getStamina() - 15);
-		character.setMoney(character.getMoney() - 50);
-		character.setStress(character.getStress() - 5);
+		character.setStamina(character.getStamina() +5);
+		character.setMoney(character.getMoney() - 20);
+		character.setStress(character.getStress() - 25);
 		character.setMonth(character.getMonth() + 1);
+		
 		return character;
 	}
 
 	// --- [엔딩 판독 로직] ---
 
-	private boolean isBadCondition(PrincessMaker_VO_Characters character) {
+	public boolean isBadCondition(PrincessMaker_VO_Characters character) {
 		return character.getStress() >= 90 || "불량".equals(character.getCondition());
 	}
 

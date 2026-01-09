@@ -52,7 +52,7 @@ public class PrincessMaker_Model_StatManager {
         character.setStress(character.getStress() + getRandom(5, 10));
         character.setMoney(character.getMoney() + getRandom(40, 60));
 
-        applyCommonPenalty(character);
+        character = applyCommonPenalty(character);
     }
 
     // 3. 휴식하기
@@ -61,11 +61,11 @@ public class PrincessMaker_Model_StatManager {
         character.setStamina(character.getStamina() + getRandom(8, 12));
         character.setStress(character.getStress() - getRandom(10, 15));
 
-        applyCommonPenalty(character);
+        character = applyCommonPenalty(character);
     }
 
     // 공통 패널티 및 수치 보정
-    private PrincessMaker_VO_Characters applyCommonPenalty(PrincessMaker_VO_Characters character) {
+    public PrincessMaker_VO_Characters applyCommonPenalty(PrincessMaker_VO_Characters character) {
     	// 1. 활동 한 번에 1개월 경과
         character.setMonth(character.getMonth() + 1);
 
