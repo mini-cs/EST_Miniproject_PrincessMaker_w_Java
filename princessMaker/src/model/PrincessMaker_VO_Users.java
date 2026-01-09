@@ -30,7 +30,6 @@ public class PrincessMaker_VO_Users {
 	// toString
 	@Override
 	public String toString() {
-		System.out.println("로그인 성공");
 		return  userName + "님 환영합니다";
 	}
 	
