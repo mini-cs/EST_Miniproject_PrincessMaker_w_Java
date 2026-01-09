@@ -83,7 +83,7 @@ public class Main {
 					    character = pmms.runSchedule(choice_Game, character);
 					} // 4. 무도회
 					else if (choice_Game == 4) { 
-					    character = pmms.runSchedule(choice_Game, character);
+					    character = pmms.runSchedule(choice_Game, character); 
 					}
 					
 				}	
