@@ -6,6 +6,7 @@ import DAO.PrincessMaker_DAO;
 import model.PrincessMaker_Model_Schedule;
 import model.PrincessMaker_VO_Characters;
 import view.PrincessMaker_View;
+import view.PrincessMaker_View_ScheduleMenu;
 
 public class Main {
 
@@ -13,7 +14,7 @@ public class Main {
 		Scanner sc = new Scanner(System.in);
 		
 		PrincessMaker_DAO dao = new PrincessMaker_DAO();
-		PrincessMaker_View view = new PrincessMaker_View();
+		PrincessMaker_View view = new PrincessMaker_View_ScheduleMenu();
 		PrincessMaker_VO_Characters character = null;
 		PrincessMaker_Model_Schedule pmms = new PrincessMaker_Model_Schedule();
 		
