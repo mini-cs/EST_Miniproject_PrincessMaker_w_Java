@@ -58,7 +58,6 @@ public class PrincessMaker_Model_StatManager {
       
         character.setStamina(character.getStamina() + getRandom(8, 12));
         character.setStress(character.getStress() - getRandom(10, 15));
-        character.setMoney(character.getMoney() - 20);
 
         applyCommonPenalty(character);
     }
