@@ -6,7 +6,7 @@ import view.View_Ending;
 
 public class PrincessMaker_Model_Schedule {
 	private PrincessMaker_Model_StatManager manager = new PrincessMaker_Model_StatManager();
-	PrincessMaker_View view;
+	PrincessMaker_View view = new PrincessMaker_View();
 	
 	public PrincessMaker_VO_Characters runSchedule(int choice, PrincessMaker_VO_Characters character) {
 
