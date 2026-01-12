@@ -83,48 +83,6 @@ public class Main {
 				}
 			}
 
-			// 캐릭터 로드 성공 후
-//			if (view.loginFlag == true && view.loadFlag == true && view.gameFlag == false) {
-//				while (view.loadFlag == true && view.gameFlag == false) {
-//					
-//					// [ 자동이벤트 로직 ]
-//					// 1. 즉시 가출 체크(스트레스 90이상)
-//					if (pmms.isBadCondition(character)) {
-//						System.out.println("\n😱 [비상] " + character.getChar_NAME() + "이(가) 가출했습니다!");
-//						pmms.showEnding(character);
-//						view.loadFlag = false;
-//						view.gameFlag = true;
-//
-//						break;
-//					}
-//
-//					// 2. 자동 병원 체크 (스트레스 80 ~ 89)
-//					// 90점 미만일 때만 병원이 구해줍니다.
-//					if (character.getStress() >= 80 && character.getStress() < 90) {
-//						character = pmms.startSick(character); // 병원 이벤트 (비용 50G, 한 달 소모)
-//						
-//						// 늘어난 Month를 바탕으로 나이 계산
-//						if (character.getMonth() != 0 && character.getMonth() % 12 == 0) {
-//							character.setAge(character.getAge() + 1);
-//						}
-//
-//						// 병원 치료 중에도 시간이 흐르므로 24개월 체크
-//						if (character.getMonth() >= 24) {
-//					        System.out.println("\n[알림] 병원에서 퇴원하자마자 19살 엔딩 시점이 되었습니다!");
-//					        pmms.showEnding(character);
-//					        view.loadFlag = false; 
-//					        view.gameFlag = true;
-//					        break; 
-//					    }
-//
-//						// 월 변화 있어야함
-//						character = pmms.addMonth(character);
-//
-//						continue; // 병원 갔다 왔으니 이번 달 메뉴 출력은 건너뛰고 다음 달로!
-//					}
-
-//					System.out.println(character.toGameString());
-
 			
 			// 현재 스테이터스 창 출력
 			viewSt.showStatus(character.getChar_NAME(), character.getAge(), character.getStamina(), character.getIq(),
