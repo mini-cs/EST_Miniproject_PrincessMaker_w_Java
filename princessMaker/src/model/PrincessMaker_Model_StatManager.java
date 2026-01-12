@@ -91,8 +91,8 @@ public class PrincessMaker_Model_StatManager {
 					+ "살이 되었습니다! 🎉");
 		}else if(character.getMonth() - 25 == 0) {
 			character.setAge(character.getAge() + 1);
-			System.out.println("\n[이벤트] 축하합니다! " + character.getChar_NAME() + "이(가) 나이를 한 살 더 먹어 " + character.getAge()
-					+ "살이 되었습니다! 🎉");
+			System.out.println("\n[이벤트] 축하합니다! " + character.getChar_NAME() + "이(가) 어느덧 " + character.getAge()
+					+ "살이 되어 육성기간이 모두 종료되었습니다! 🎉");
 		}
 
 		// 스트레스 70 이상: 체력 -2
