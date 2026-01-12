@@ -54,7 +54,7 @@ public class View_Ending extends PrincessMaker_View{
 	public void showEnding(int end_id, String user, int char_id) {
 		System.out.println(dao.endLoad(end_id));
 		
-		dao.insertEndLog(user, char_id);
+		dao.insertEndLog(user, end_id);
 		
 		super.delay_2();
 	}
