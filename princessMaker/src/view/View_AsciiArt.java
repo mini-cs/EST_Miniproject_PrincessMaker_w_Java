@@ -32,62 +32,73 @@ public class View_AsciiArt extends PrincessMaker_View{
 	
 	// 교육 선택시
 	public void studyDisplay() {
-		System.out.println(
-	            "[ STUDY ]\n" +
-	            "  (•_• )  📖\n" +
-	            "  /| |\\   ...\n" +
-	            "  / \\    ✎\n" +
-	            " ┌────────┐\n" +
-	            " │  DESK  │\n" +
-	            " └────────┘"
-	        );
+		System.out.println("┌──────────────────────────────┐");
+        System.out.println("│          EDUCATION           │");
+        System.out.println("├──────────────────────────────┤");
+        System.out.println("│      _________               │");
+        System.out.println("│     |  BOOK   |              │");
+        System.out.println("│     |_________|              │");
+        System.out.println("│         ||                   │");
+        System.out.println("│   (o_o) ||  \"Listen well\"  │");
+        System.out.println("│    /|\\ ||    ______         │");
+        System.out.println("│    / \\ ||   |_____|         │");
+        System.out.println("│         ||                   │");
+        System.out.println("│      +------+                │");
+        System.out.println("│      |DESK  |                │");
+        System.out.println("│      +------+                │");
+        System.out.println("└──────────────────────────────┘");
 	}
 	
 	// 아르바이트 선택시
 	public void sideJobDisplay() {
-		 System.out.println(
-		            "[ PART-TIME JOB ]\n" +
-		            "   __\n" +
-		            "  |  SHOP  |\n" +
-		            "  |__ |\n" +
-		            "     | |\n" +
-		            " (•• )| |   (•ᴗ•)  Thanks!\n" +
-		            " /| |\\||    /| |\\n" +
-		            " / \\         / \\n" +
-		            "   __\n" +
-		            "  | COUNTER |\n" +
-		            "  |__|\n"
-		        );
+		System.out.println("┌──────────────────────────────┐");
+        System.out.println("│        PART-TIME JOB         │");
+        System.out.println("├──────────────────────────────┤");
+        System.out.println("│      _________               │");
+        System.out.println("│     |  SHOP   |              │");
+        System.out.println("│     |_________|              │");
+        System.out.println("│         ||                   │");
+        System.out.println("│   (o_o) ||   (^-^) \"Thanks\"│");
+        System.out.println("│    /|\\ ||    /|\\           │");
+        System.out.println("│    / \\ ||    / \\           │");
+        System.out.println("│      __||___________         │");
+        System.out.println("│     |    COUNTER    |        │");
+        System.out.println("│     |_______________|        │");
+        System.out.println("└──────────────────────────────┘");
 	}
 	
 	// 휴식 선택시
 	public void restDisplay() {
-		System.out.println(
-	            "[ REST ]\n" +
-	            "   z Z z\n" +
-	            " ( -- )\n" +
-	            " /|__|\\n" +
-	            "   | |\n" +
-	            "  /   \\n" +
-	            " ┌───────┐\n" +
-	            " │  BED  │   ✦ ✧ ✦\n" +
-	            " └───────┘\n"
-	        );
+		System.out.println("┌──────────────────────────────┐");
+        System.out.println("│             REST             │");
+        System.out.println("├──────────────────────────────┤");
+        System.out.println("│            zZz               │");
+        System.out.println("│           (-_-)              │");
+        System.out.println("│           /|_|\\             │");
+        System.out.println("│            | |               │");
+        System.out.println("│           /   \\             │");
+        System.out.println("│        +---------+           │");
+        System.out.println("│        |   BED   |           │");
+        System.out.println("│        +---------+           │");
+        System.out.println("│                              │");
+        System.out.println("│        \"Feeling better\"    │");
+        System.out.println("└──────────────────────────────┘");
 	}
 	
 	// 무도회 선택시
 	public void partyDisplay() {
-		System.out.println(
-	            "[ ROYAL PALACE BALL ]\n" +
-	            "    /\\   /\\   /\\n" +
-	            "   /  \\/  \\/  \\n" +
-	            "  |   PALACE     |   ✦ ✧ ✦\n" +
-	            "  |__|\n" +
-	            "    (•ᴗ•)  ♫♪  (•ᴗ•)\n" +
-	            "     /| |\\  o   /| |\\n" +
-	            "     / \\  /|   / \\n" +
-	            "          / \\n"
-	        );
+		System.out.println("┌──────────────────────────────┐");
+        System.out.println("│       ROYAL PALACE BALL      │");
+        System.out.println("├──────────────────────────────┤");
+        System.out.println("│        /\\   /\\   /\\       │");
+        System.out.println("│       /  \\_/  \\_/  \\      │");
+        System.out.println("│      |     PALACE      |     │");
+        System.out.println("│      |_________________|     │");
+        System.out.println("│    (^-^)   ~~    (^-^)       │");
+        System.out.println("│     /|\\   (())   /|\\       │");
+        System.out.println("│     / \\    /\\   / \\       │");
+        System.out.println("│            /  \\             │");
+        System.out.println("└──────────────────────────────┘");
 	}
 	
 }
