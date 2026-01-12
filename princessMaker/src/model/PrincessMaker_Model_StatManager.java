@@ -45,7 +45,7 @@ public class PrincessMaker_Model_StatManager {
 	// 2. 알바하기
 	public PrincessMaker_VO_Characters performJob(PrincessMaker_VO_Characters character) {
 
-		int iqLoss = getRandom(2, 4);
+		int iqLoss = getRandom(3, 5);
 		if (character.getStress() >= 85) {
 			iqLoss += 2;
 		}
