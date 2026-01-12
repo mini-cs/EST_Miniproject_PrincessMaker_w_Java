@@ -103,9 +103,8 @@ public class PrincessMaker_Model_Schedule {
 
 	private PrincessMaker_VO_Characters startHarvestFestival(PrincessMaker_VO_Characters character) {
 		System.out.println("\n🌾 [이벤트] 가을 수확제 요리대회에 참가합니다!");
-		if (character.getIq() >= 60) {
+		if (character.getIq() >= 90) {
 			character.setMoney(character.getMoney() + 200);
-			character.setStress(character.getStress() - 30);
 			System.out.println("🏆 우승! 상금 200G를 받고 기분이 최고입니다!");
 		} else {
 			character.setStress(character.getStress() - 10);

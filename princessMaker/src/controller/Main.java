@@ -87,10 +87,22 @@ public class Main {
 			// 현재 스테이터스 창 출력
 			viewSt.showStatus(character.getChar_NAME(), character.getAge(), character.getStamina(), character.getIq(),
 					character.getStress(), character.getCondition(), character.getMonth(), character.getMoney());
+			
+			// ==========================================
+			// [수확제 자동 발생 로직]
+			// 10월 또는 22월이면 자동으로 5번(수확제) 실행 후 이번 턴 종료
+			// ==========================================
+			if (character.getMonth() == 10 || character.getMonth() == 22) {
+			    character = pmms.runSchedule(5, character); 
+			    // runSchedule 내부에서 month가 +1 되므로 바로 다음 달로 넘어갑니다.
+			    continue; 
+			}
+			
+			// 스케줄 선택
 			int choice_Game = viewS.showScheduleMenu();
 			
 			// 일정 실행
-			character = pmms.runSchedule(choice_Game, character);
+			//character = pmms.runSchedule(choice_Game, character);
 
 			// ===============================
 			// [자동 이벤트 판정 로직]
@@ -117,30 +129,44 @@ public class Main {
 			    }
 			}
 			
-			if (choice_Game == 1) {
-				// 1. 교육
-				character = pmms.runSchedule(choice_Game, character);
-			} // 2. 알바
-			else if (choice_Game == 2) {
-				character = pmms.runSchedule(choice_Game, character);
-			} // 3. 휴식
-			else if (choice_Game == 3) {
-				character = pmms.runSchedule(choice_Game, character);
-			} // 4. 무도회
-			else if (choice_Game == 4) {
-				character = pmms.runSchedule(choice_Game, character);
-			} else if (choice_Game == 0) {
-				// 0. 저장 및 종료
-				int choice_Save = viewS.showSave();
-				if (choice_Save == 1) {
-					daoC.charNew(character);
-				} else if (choice_Save == 2) {
-					daoC.charUpdate(character);
-				}
-				// 프로그램 종료
-				view.showExit();
-			}
+//			if (choice_Game == 1) {
+//				// 1. 교육
+//				character = pmms.runSchedule(choice_Game, character);
+//			} // 2. 알바
+//			else if (choice_Game == 2) {
+//				character = pmms.runSchedule(choice_Game, character);
+//			} // 3. 휴식
+//			else if (choice_Game == 3) {
+//				character = pmms.runSchedule(choice_Game, character);
+//			} // 4. 무도회
+//			else if (choice_Game == 4) {
+//				character = pmms.runSchedule(choice_Game, character);
+//			} else if (choice_Game == 0) {
+//				// 0. 저장 및 종료
+//				int choice_Save = viewS.showSave();
+//				if (choice_Save == 1) {
+//					daoC.charNew(character);
+//				} else if (choice_Save == 2) {
+//					daoC.charUpdate(character);
+//				}
+//				// 프로그램 종료
+//				view.showExit();
+//			}
 
+			if (choice_Game == 0) {
+			    // 0. 저장 및 종료
+			    int choice_Save = viewS.showSave();
+			    if (choice_Save == 1) {
+			        daoC.charNew(character);
+			    } else if (choice_Save == 2) {
+			        daoC.charUpdate(character);
+			    }
+			    view.showExit();
+			    break; 
+			} else {
+			    character = pmms.runSchedule(choice_Game, character);
+			}
+			
 			if (character.getMonth() >= 24) {
 				System.out.println("\n[알림] 어느덧 19살이 되어 육성기간이 모두 종료되었습니다!");
 				pmms.showEnding(character); // 엔딩 판독 및 출력
