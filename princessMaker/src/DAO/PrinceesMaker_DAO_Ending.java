@@ -105,6 +105,8 @@ public class PrinceesMaker_DAO_Ending extends PrincessMaker_DAO{
 				result = true;
 			}
 		}catch(Exception e) {
+			System.out.println(user);
+			System.out.println(id);
 			e.printStackTrace();
 		}
 		
