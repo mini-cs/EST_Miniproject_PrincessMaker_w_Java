@@ -129,29 +129,6 @@ public class Main {
 			    }
 			}
 			
-//			if (choice_Game == 1) {
-//				// 1. 교육
-//				character = pmms.runSchedule(choice_Game, character);
-//			} // 2. 알바
-//			else if (choice_Game == 2) {
-//				character = pmms.runSchedule(choice_Game, character);
-//			} // 3. 휴식
-//			else if (choice_Game == 3) {
-//				character = pmms.runSchedule(choice_Game, character);
-//			} // 4. 무도회
-//			else if (choice_Game == 4) {
-//				character = pmms.runSchedule(choice_Game, character);
-//			} else if (choice_Game == 0) {
-//				// 0. 저장 및 종료
-//				int choice_Save = viewS.showSave();
-//				if (choice_Save == 1) {
-//					daoC.charNew(character);
-//				} else if (choice_Save == 2) {
-//					daoC.charUpdate(character);
-//				}
-//				// 프로그램 종료
-//				view.showExit();
-//			}
 
 			if (choice_Game == 0) {
 			    // 0. 저장 및 종료
