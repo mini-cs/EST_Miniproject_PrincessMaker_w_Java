@@ -159,79 +159,44 @@ public class PrincessMaker_Model_Schedule {
 		int stress = character.getStress();
 		int money = character.getMoney();
 		
-		// 조건 추가
-		// 1순위: 스트레스 폭발 (가장 강한 우선순위)
-//	    if (stress >= 90) {
-//	        System.out.println("💀 [엔딩: 불량배] 가출하여 어둠의 세계로 떠났습니다...");
-//	        ve.showEnding(1, loginUser, character.getChar_ID());
-//
-//	    // 2순위: 지능과 체력이 모두 높은 '엘리트' (의사)
-//	    } else if (iq >= 75 && stamina >= 60) {
-//	        System.out.println("🩺 [엔딩: 의사] 지성과 강인함을 겸비한 최고의 의사가 되었습니다.");
-//	        ve.showEnding(5, loginUser, character.getChar_ID());
-//
-//	    // 3순위: 지능에 올인한 '지식인' (학자)
-//	    } else if (iq >= 80) {
-//	        System.out.println("🎓 [엔딩: 학자] 나라를 대표하는 위대한 학자가 되었습니다!");
-//	        ve.showEnding(4, loginUser, character.getChar_ID());
-//
-//	    // 4순위: 체력에 올인하고 공부는 안 한 '노동자' (하녀)
-//	    } else if (stamina >= 70 && iq < 50) {
-//	        System.out.println("🧹 [엔딩: 하녀] 왕궁의 살림을 책임지는 하녀장이 되었습니다.");
-//	        ve.showEnding(2, loginUser, character.getChar_ID());
-//
-//	    // 5순위: 적당히 똑똑한 '지성인' (교사)
-//	    } else if (iq >= 60) {
-//	        System.out.println("👩‍🏫 [엔딩: 교사] 아이들을 가르치는 훌륭한 선생님이 되었습니다.");
-//	        ve.showEnding(3, loginUser, character.getChar_ID());
-//
-//	    // 6순위: 최소한의 노력이라도 한 경우 (직장인)
-//	    } else if (iq >= 40 || stamina >= 40) {
-//	        System.out.println("💼 [엔딩: 일반 직장인] 성실하게 살아가는 사회인이 되었습니다.");
-//	        ve.showEnding(6, loginUser, character.getChar_ID());
-//
-//	    // 7순위: 정말 아무것도 안 했을 때 (평범한 딸)
-//	    } else {
-//	        System.out.println("🏡 [엔딩: 평범한 딸] 가족 곁에서 행복하게 살아갑니다.");
-//	        ve.showEnding(7, loginUser, character.getChar_ID());
-//	    }
+		
 		
 		// 1. 스트레스 90 이상 (불량배)
 	    if (stress >= 90) {
-	        System.out.println("💀 [엔딩: 불량배]");
+	        System.out.println("💀 [엔딩: 불량배] 가출하여 어둠의 세계로 떠났습니다...");
 	        // 빨간줄 방지: 본인이 원래 쓰던 ve.showEnding 코드로 숫자만 바꿔 쓰세요!
 	        ve.showEnding(1, loginUser,character.getChar_ID()); 
 
 	    // 2. 의사 (IQ 60 & 체력 50) - 똑똑한데 몸도 챙김
 	    } else if (iq >= 60 && stamina >= 50) {
-	        System.out.println("🩺 [엔딩: 의사]");
+	        System.out.println("🩺 [엔딩: 의사] 지성과 강인함을 겸비한 최고의 의사가 되었습니다.");
 	        ve.showEnding(5, loginUser,character.getChar_ID());
 
 	    // 3. 학자 (IQ 60) - 공부에 올인
 	    } else if (iq >= 60) {
-	        System.out.println("🎓 [엔딩: 학자]");
+	        System.out.println("🎓 [엔딩: 학자] 나라를 대표하는 위대한 학자가 되었습니다!");
 	        ve.showEnding(4, loginUser,character.getChar_ID());
 
 	    // 4. 하녀 (체력 60) - 일만 해서 체력이 좋고 지능은 낮은 경우
 	    // IQ 조건을 빼거나 낮춰서 일만 했을 때 가장 잘 나오게 설정
 	    } else if (stamina >= 60) {
-	        System.out.println("🧹 [엔딩: 하녀]");
+	        System.out.println("🧹 [엔딩: 하녀] 왕궁의 살림을 책임지는 하녀장이 되었습니다.");
 	        ve.showEnding(2, loginUser,character.getChar_ID());
 
 	    // 5. 교사 (IQ 45) - 공부를 조금은 한 경우
 	    } else if (iq >= 45) {
-	        System.out.println("👩‍🏫 [엔딩: 교사]");
+	        System.out.println("👩‍🏫 [엔딩: 교사] 아이들을 가르치는 훌륭한 선생님이 되었습니다.");
 	        ve.showEnding(3, loginUser,character.getChar_ID());
 
 	    // 6. 직장인 (IQ 20 또는 체력 20 또는 돈 100)
 	    // 일만 해서 돈만 많아도 '평범한 딸'이 아니라 '직장인'이 됩니다.
 	    } else if (iq >= 20 || stamina >= 20 || money >= 100) {
-	        System.out.println("💼 [엔딩: 직장인]");
+	        System.out.println("💼 [엔딩: 직장인] 성실하게 살아가는 사회인이 되었습니다.");
 	        ve.showEnding(6, loginUser,character.getChar_ID());
 
 	    // 7. 평범한 딸 (진짜 아무것도 안 하고 턴만 넘겼을 때)
 	    } else {
-	        System.out.println("🏡 [엔딩: 평범한 딸]");
+	        System.out.println("🏡 [엔딩: 평범한 딸] 가족 곁에서 행복하게 살아갑니다.");
 	        ve.showEnding(7, loginUser,character.getChar_ID());
 	    }
 	
