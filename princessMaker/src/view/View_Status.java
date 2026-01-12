@@ -8,6 +8,15 @@ public class View_Status extends PrincessMaker_View{
         String hpBar = "■".repeat(hp / 10) + "□".repeat(10 - (hp / 10));
 //        String iqBar = "■".repeat(iq / 10) + "□".repeat(10 - (iq / 10));
         String stressBar = "■".repeat(stress / 10) + "□".repeat(10 - (stress / 10));
+        int monthL = 0;
+        if (month > 12 && month <= 24) {
+        	monthL = month - 12;
+        }else if(month > 25) {
+        	monthL = month - 24; 
+        }else {
+        	monthL = month;
+        }
+
         
      // Text Block과 formatted()를 사용하여 틀에 데이터 주입
         String statusWindow = """
@@ -23,7 +32,7 @@ public class View_Status extends PrincessMaker_View{
 			| 자금: %d 		  
 			|__________________________________________|
 			""".formatted(
-			name, age, month%12,
+			name, age, monthL,
 			hpBar, hp,
 			iq,
 			stressBar, stress,
