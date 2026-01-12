@@ -23,7 +23,7 @@ public class View_Status extends PrincessMaker_View{
 			| 자금: %d 		  |
 			|__________________________________________|
 			""".formatted(
-			name, age, month,
+			name, age, month%12,
 			hpBar, hp,
 			iq,
 			stressBar, stress,
