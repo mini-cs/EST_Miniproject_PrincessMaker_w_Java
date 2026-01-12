@@ -84,8 +84,8 @@ public class Main {
 			}
 
 			// 현재 스테이터스 창 출력
-			viewSt.showStatus(character.getChar_NAME(), character.getAge(), character.getStamina(), character.getIq(),
-					character.getStress(), character.getCondition(), character.getMonth(), character.getMoney());
+//			viewSt.showStatus(character.getChar_NAME(), character.getAge(), character.getStamina(), character.getIq(),
+//					character.getStress(), character.getCondition(), character.getMonth(), character.getMoney());
 
 			// ==========================================
 			// [수확제 자동 발생 로직]
