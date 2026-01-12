@@ -85,7 +85,11 @@ public class PrincessMaker_Model_StatManager {
 		character.setMonth(character.getMonth() + 1);
 
 		// 2. 12개월마다 나이 한 살 먹기
-		if (character.getMonth() % 12 == 0) {
+		if (character.getMonth() - 13 == 0) {
+			character.setAge(character.getAge() + 1);
+			System.out.println("\n[이벤트] 축하합니다! " + character.getChar_NAME() + "이(가) 나이를 한 살 더 먹어 " + character.getAge()
+					+ "살이 되었습니다! 🎉");
+		}else if(character.getMonth() - 25 == 0) {
 			character.setAge(character.getAge() + 1);
 			System.out.println("\n[이벤트] 축하합니다! " + character.getChar_NAME() + "이(가) 나이를 한 살 더 먹어 " + character.getAge()
 					+ "살이 되었습니다! 🎉");
