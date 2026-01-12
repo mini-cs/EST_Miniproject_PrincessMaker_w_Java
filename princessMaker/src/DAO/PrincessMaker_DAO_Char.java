@@ -63,7 +63,7 @@ public class PrincessMaker_DAO_Char extends PrincessMaker_DAO{
 		// 2. 연결
 		setConnection();
 		// 3. SQL 작성 - SELECT
-		String sql = "SELECT USER_ID, CHAR_ID, CHAR_NAME, AGE, STAMINA, IQ, STRESS, CONDITION, MONTH, MONEY, RECENT_DATE FROM CHARACTERS WHERE CHAR_ID = ? AND = USER_ID = ?";
+		String sql = "SELECT USER_ID, CHAR_ID, CHAR_NAME, AGE, STAMINA, IQ, STRESS, CONDITION, MONTH, MONEY, RECENT_DATE FROM CHARACTERS WHERE CHAR_ID = ? AND USER_ID = ?";
 		
 		// 4. 실행 후 처리
 		try {
