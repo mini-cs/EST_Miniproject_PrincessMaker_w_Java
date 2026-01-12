@@ -57,7 +57,7 @@ public class PrincessMaker_DAO_Char extends PrincessMaker_DAO{
 	
 	
 	// SELECT 캐릭터 선택 로드
-	public PrincessMaker_VO_Characters charLoad(int id) {
+	public PrincessMaker_VO_Characters charLoad(int id, String uId) {
 		PrincessMaker_VO_Characters result = null;
 		// 1. 드라이버 로드 -> 생성자에서 실행
 		// 2. 연결
@@ -71,6 +71,7 @@ public class PrincessMaker_DAO_Char extends PrincessMaker_DAO{
 			
 			// 실제 값 적용
 			psmt.setInt(1, id);
+			psmt.setString(2, uId);
 			
 			// 실행
 			rs = psmt.executeQuery();

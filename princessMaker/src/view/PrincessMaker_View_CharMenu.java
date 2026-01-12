@@ -49,11 +49,11 @@ public class PrincessMaker_View_CharMenu extends PrincessMaker_View {
 		System.out.print("불러올 ID를 입력해주세요 >> ");
 		int id = sc.nextInt();
 
-		if (dao.charLoad(id) != null) {
+		if (dao.charLoad(id, loginUser) != null) {
 			System.out.println("캐릭터 로드 성공");
 			super.loadFlag = true;
 			super.delay_2();
-			PrincessMaker_VO_Characters vo = dao.charLoad(id);
+			PrincessMaker_VO_Characters vo = dao.charLoad(id, loginUser);
 			return vo;
 		} else {
 			System.out.println("캐릭터 로드 실패");
