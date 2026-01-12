@@ -186,6 +186,7 @@ public class PrincessMaker_Model_Schedule {
 
 		} else {
 		    System.out.println("🏡 [엔딩: 평범한 딸] 가족과 함께 평범하고 행복하게 살아갑니다.");
+		    ve.showEnding(7, loginUser, character.getChar_ID());
 		}
 
 		System.out.println("========================================\n");
