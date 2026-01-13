@@ -109,6 +109,8 @@ public class Main {
 					if (character.getStress() >= 90) {
 						System.out.println("\n😱 [비상] 스트레스를 견디지 못하고 가출했습니다!");
 						pmms.showEnding(character);
+						view.delay_2();
+						view.showExit();
 						break;
 					}
 
@@ -146,10 +148,6 @@ public class Main {
 					if (character.getMonth() >= 24) {
 						System.out.println("\n[알림] 어느덧 19살이 되어 육성기간이 모두 종료되었습니다!");
 						pmms.showEnding(character); // 엔딩 판독 및 출력
-
-						// 루프를 종료시키기 위한 설정
-						view.loadFlag = false;
-						view.gameFlag = true;
 						
 						view.delay_2();
 						view.showExit();
