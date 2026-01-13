@@ -150,6 +150,9 @@ public class Main {
 						// 루프를 종료시키기 위한 설정
 						view.loadFlag = false;
 						view.gameFlag = true;
+						
+						view.delay_2();
+						view.showExit();
 						break;
 					}
 				}

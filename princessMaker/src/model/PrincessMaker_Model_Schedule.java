@@ -108,6 +108,9 @@ public class PrincessMaker_Model_Schedule {
 			System.out.println("🏆 우승! 상금 200G를 받고 기분이 최고입니다!");
 		} else {
 			character.setStress(character.getStress() - 10);
+			if(character.getStress() < 0) {
+				character.setStress(0);
+			}
 			System.out.println("🍱 아쉽게 우승은 못했지만 축제를 즐겁게 즐겼습니다.");
 		}
 		character.setMonth(character.getMonth() + 1);
