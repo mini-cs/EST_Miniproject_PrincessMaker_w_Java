@@ -81,7 +81,12 @@ public class PrincessMaker_View_CharMenu extends PrincessMaker_View {
 		super.clearScreen();
 
 		System.out.println(result == true ? "캐릭터 생성중" : "캐릭터 생성 실패");
-
+		if (result == true) {
+			super.loadFlag = true;
+		}else {
+			super.loadFlag = false;
+		}
+		
 		super.delay_2();
 
 		super.clearScreen();
